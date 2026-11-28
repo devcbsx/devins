@@ -12,7 +12,7 @@
 <title>Control Hub Fleet Manager</title>
 
 <!-- Tipografía Profesional Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">S
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
@@ -1665,31 +1665,37 @@ var addInConstructor = function (geotabApi, state, callback) {
 
     setMsg("Decodificando " + uniqueVins.length + " VINs mediante la API DecodeVins...");
 
+    // Procesar chunks en paralelo (misma lógica, menos espera)
+    var chunks = [];
     for (var i = 0; i < uniqueVins.length; i += 50) {
-      var chunk = uniqueVins.slice(i, i + 50);
-
-      try {
-        var res = await callApi(api, 'DecodeVins', { vins: chunk });
-        
-        if (Array.isArray(res)) {
-          res.forEach(function(item) {
-            if (item && item.vin) {
-              var vKey = item.vin.trim().toUpperCase();
-              decodedVinCache[vKey] = {
-                make: item.make || item.manufacturer || '',
-                model: item.model || item.vehicleModel || '',
-                year: item.year ? String(item.year) : ''
-              };
-            }
-          });
-        }
-      } catch (err) {
-        console.warn("Error al llamar DecodeVins para chunk de VINs:", err);
-      }
+      chunks.push(uniqueVins.slice(i, i + 50));
     }
+
+    var results = await Promise.all(chunks.map(function(chunk) {
+      return callApi(api, 'DecodeVins', { vins: chunk }).catch(function(err) {
+        console.warn("Error al llamar DecodeVins para chunk de VINs:", err);
+        return [];
+      });
+    }));
+
+    results.forEach(function(res) {
+      if (Array.isArray(res)) {
+        res.forEach(function(item) {
+          if (item && item.vin) {
+            var vKey = item.vin.trim().toUpperCase();
+            decodedVinCache[vKey] = {
+              make: item.make || item.manufacturer || '',
+              model: item.model || item.vehicleModel || '',
+              year: item.year ? String(item.year) : ''
+            };
+          }
+        });
+      }
+    });
 
     return decodedVinCache;
   }
+
 
   function toRow(d) {
     var name = (d.name || '').trim();
@@ -2356,18 +2362,6 @@ var addInConstructor = function (geotabApi, state, callback) {
     }
   }
 
-  function findGroupByName(groups, name) {
-    var normalized = name.toLowerCase().trim();
-    for (var gid in groups) {
-      if (groups.hasOwnProperty(gid)) {
-        var g = groups[gid];
-        if (g && g.name && (g.name.toLowerCase() === normalized || g.id.toLowerCase() === normalized)) {
-          return g;
-        }
-      }
-    }
-    return null;
-  }
 
   async function requestInjectRequiredParameters() {
     var selectedIds = Object.keys(selected).filter(function (k) { return selected[k]; });
@@ -2860,15 +2854,39 @@ ENTRADAS
     let objetivo = new Set(groupIdsArray);
 
     if (incluirSubgrupos) {
-      for (let i = 0; i < groupIdsArray.length; i++) {
-        var gId = groupIdsArray[i];
-        try {
-          const resG = await callApi(api, 'Get', { typeName: 'Group', search: { id: gId } });
-          const recoger = (n) => (n.children || []).forEach(c => { objetivo.add(c.id); recoger(c); });
-          if (resG && resG[0]) recoger(resG[0]);
-        } catch (e) {
-          console.warn("No se pudieron cargar subgrupos recursivos:", e);
+      // La jerarquía ya está en memoria (groupsById con includeNestedEntities).
+      // Recoger descendientes por cada id solicitado, recursivamente, sin llamadas API.
+      const recoger = (n, seen) => {
+        (n.children || []).forEach(function(c) {
+          var cid = (c && c.id) || c;
+          if (!cid || seen.has(cid)) return;
+          seen.add(cid);
+          objetivo.add(cid);
+          var child = groupsById[cid];
+          if (child) recoger(child, seen);
+        });
+      };
+
+      var missingIds = [];
+      groupIdsArray.forEach(function(gId) {
+        var g = groupsById[gId];
+        if (g) {
+          recoger(g, objetivo);
+        } else {
+          missingIds.push(gId); // fallback: no está en memoria
         }
+      });
+
+      // Fallback: si algún grupo no está en memoria, consultarlo (comportamiento original)
+      if (missingIds.length > 0) {
+        const resG = await callApi(api, 'Get', {
+          typeName: 'Group',
+          search: { id: { $in: missingIds } }
+        });
+        (resG || []).forEach(function(g) {
+          groupsById[g.id] = g;
+          recoger(g, objetivo);
+        });
       }
     }
 
@@ -2877,7 +2895,6 @@ ENTRADAS
       if (Array.isArray(arr)) {
         return arr.map(function(x) { return x && x.id ? x.id : x; });
       }
-      // Geotab puede devolver un Set o un objeto con items
       if (typeof arr.forEach === 'function') {
         return Array.from(arr).map(function(x) { return x && x.id ? x.id : x; });
       }
@@ -2894,6 +2911,7 @@ ENTRADAS
 
     return { total: reportes.length, reportes };
   }
+
 
   async function handleReportGroupChange() {
     var selectedGids = getSelectedSubGroupIds();
@@ -5307,7 +5325,7 @@ ENTRADAS
 
       return callMulti(api, [
         ['Get', { typeName: 'Device', search: devSearch, resultsLimit: 5000, propertySelector: { fields: DEVICE_FIELDS, isIncluded: true } }],
-        ['Get', { typeName: 'Group' }],
+        ['Get', { typeName: 'Group', includeNestedEntities: true }],
         ['Get', { typeName: 'DeviceStatusInfo' }]
       ]).catch(function () {
         return Promise.all([
