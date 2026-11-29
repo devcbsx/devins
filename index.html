@@ -4409,6 +4409,20 @@ ENTRADAS
   function switchView(mod) {
     activeModule = mod;
     resetAllFilters();
+    var kpiGridForModule = $('sec-kpi-container');
+    if (kpiGridForModule) {
+      kpiGridForModule.style.display = (mod === 'valid' || mod === 'certi') ? 'grid' : 'none';
+      var kpiCardIds = [
+        'kpi-card-sn-vin', 'kpi-card-novin', 'kpi-card-nosn', 'kpi-card-2',
+        'kpi-card-4', 'kpi-card-less5', 'kpi-card-noanualidad', 'kpi-card-noestado',
+        'kpi-card-noruc', 'kpi-card-norazon', 'kpi-card-unassigned', 'kpi-card-assigned',
+        'kpi-card-type-remolcadores', 'kpi-card-type-volquetes', 'kpi-card-type-sintipo', 'kpi-card-type-otrostipos'
+      ];
+      kpiCardIds.forEach(function(id, index) {
+        var card = $(id);
+        if (card) card.style.display = mod === 'valid' || (mod === 'certi' && index < 4) ? 'block' : 'none';
+      });
+    }
     if($('cgps-mass-value-input')) $('cgps-mass-value-input').value = '';
     
     if($('hdr-actions-certi')) $('hdr-actions-certi').style.display = 'none';
