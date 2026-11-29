@@ -1,4 +1,4 @@
-?<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -324,7 +324,6 @@
           <p style="margin: 2px 0 0 0; font-size: 12px; color: #94a3b8; font-weight: 500;">Plataforma de gestión de parámetros, certificados y activaciones GPS</p>
         </div>
       </div>
-      <button id="testn-btn-refresh-hub" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">🔄 Sincronizar Geotab</button>
     </div>
 
     <div class="testn-grid">
@@ -394,7 +393,6 @@
       <div id="hdr-actions-certi" style="display: none; gap: 8px;">
         <button id="cgps-btn-doc" type="button" class="cgps-btn cgps-btn-white">📄 Generar Word (ANEXO N°01)</button>
         <button id="cgps-btn-mail" type="button" class="cgps-btn cgps-btn-secondary">Generar Texto Legal</button>
-        <button id="cgps-btn-view" type="button" class="cgps-btn cgps-btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);">Visualizar Tabla</button>
       </div>
 
       <div id="hdr-actions-master" style="display: none; gap: 8px;">
@@ -402,10 +400,10 @@
       </div>
 
       <div id="hdr-actions-valid" style="display: none; gap: 8px;">
-              <button id="valid-btn-show-data" type="button" class="cgps-btn cgps-btn-primary" style="font-weight:700;">🔍 Filtrar / Mostrar datos</button>
+              <button id="valid-btn-show-data" type="button" class="cgps-btn cgps-btn-primary" style="font-weight:700;">🔍 Mostrar tabla</button>
               <button id="valid-btn-excel" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">📊 Exportar XLSX</button>
-              <button id="cgps-btn-clear-all" type="button" class="cgps-btn cgps-btn-outline" style="font-weight:700;">🧹 Limpiar campos</button>
-              <button id="cgps-btn-inject-params" type="button" class="cgps-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; font-weight: 800; font-size: 13px; padding: 10px 18px; border-radius: 8px; box-shadow: 0 3px 6px -1px rgba(16, 185, 129, 0.35); height: 42px;">Aplicar 5 parametros</button>
+              <button id="cgps-btn-clear-all" type="button" class="cgps-btn cgps-btn-outline" title="Restablece filtros y selección de activos" style="font-weight:700;">🧹 Restablecer filtros</button>
+              <button id="cgps-btn-inject-params" type="button" class="cgps-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; font-weight: 800; font-size: 13px; padding: 10px 18px; border-radius: 8px; box-shadow: 0 3px 6px -1px rgba(16, 185, 129, 0.35); height: 42px;">Aplicar 5 parámetros</button>
             </div>
 
       <div id="hdr-actions-reports" style="display: none; gap: 8px;">
@@ -419,9 +417,9 @@
       <div class="cgps-card" style="margin-top: 12px; background: #ffffff;">
         <div style="font-size: 11px; font-weight: 800; color: #0284c7; margin-bottom: 10px; text-transform: uppercase; letter-spacing:1px;">FILTRAR POR FECHA DE INSTALACIÓN</div>
         <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-          <button id="master-btn-week" type="button" class="cgps-btn cgps-btn-secondary" style="height: 38px;">📅 Esta Semana al Corte</button>
-          <button id="master-btn-week-current" type="button" class="cgps-btn cgps-btn-secondary" style="height: 38px;">📆 Corte Semana Actual (Lun–Dom)</button>
-          <button id="master-btn-week-prev" type="button" class="cgps-btn cgps-btn-secondary" style="height: 38px;">📆 Corte Semana Pasada (Lun–Dom)</button>
+          <button id="master-btn-week" type="button" class="cgps-btn cgps-btn-secondary" title="Desde el lunes de esta semana hasta hoy" style="height: 38px;">📅 Semana al día de hoy</button>
+          <button id="master-btn-week-current" type="button" class="cgps-btn cgps-btn-secondary" title="Semana calendario completa, de lunes a domingo" style="height: 38px;">📆 Semana actual (Lun–Dom)</button>
+          <button id="master-btn-week-prev" type="button" class="cgps-btn cgps-btn-secondary" title="Semana calendario anterior, de lunes a domingo" style="height: 38px;">📆 Semana pasada (Lun–Dom)</button>
           <div style="height: 24px; width: 1px; background-color: #e2e8f0;"></div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 12px; font-weight: 600; color: #64748b;">Desde:</span>
@@ -898,7 +896,7 @@
                     <textarea id="cgps-bulk-input-std" class="cgps-textarea" placeholder="Pegue la lista de nombres de activos, placas, VINs o series..." rows="2" style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;"></textarea>
                     <div style="display: flex; flex-direction: column; gap: 6px;">
                       <button id="cgps-btn-bulk-std" type="button" class="cgps-btn cgps-btn-secondary" style="height: 34px;">Filtrar Masivo</button>
-                      <button id="cgps-btn-bulk-clear-std" type="button" class="cgps-btn cgps-btn-outline" style="height: 34px;">Limpiar</button>
+                      <button id="cgps-btn-bulk-clear-std" type="button" class="cgps-btn cgps-btn-outline" title="Vacía esta lista y quita el filtro masivo" style="height: 34px;">Quitar filtro</button>
                     </div>
                   </div>
                 </div>
@@ -930,7 +928,7 @@
                 <input type="text" id="cgps-filter" class="cgps-input" placeholder="🔍 Buscar activo..." style="flex: 1; height: 34px;">
               </div>
               <div style="display: flex; justify-content: center; padding-right: 2px;">
-                <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Limpiar</button>
+                <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
               </div>
             </div>
 
@@ -5846,13 +5844,6 @@ ENTRADAS
       });
     }
 
-  if ($('cgps-btn-view')) {
-    $('cgps-btn-view').addEventListener('click', function() {
-      switchView('certi');
-      $('sec-controls-container').scrollIntoView({ behavior: 'smooth' });
-      setMsg('Visualizando tabla de activos.');
-    });
-  }
   if ($('cgps-btn-mail')) $('cgps-btn-mail').addEventListener('click', generateLegalText);
   if ($('cgps-btn-doc')) $('cgps-btn-doc').addEventListener('click', downloadWordDoc);
   if ($('cgps-btn-copy-legal')) {
