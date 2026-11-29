@@ -1236,6 +1236,7 @@
 
     .cgps-card { background: #ffffff !important; border-radius: 12px; padding: 16px; border: 1px solid #e2e8f0; width: 100%; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
     .kpi-btn-card { cursor: pointer !important; transition: all 0.2s !important; user-select: none; text-align: left; }
+    #sec-kpi-container .kpi-module-hidden { display: none !important; }
     .kpi-btn-card:hover { border-color: #38bdf8 !important; background-color: #f0f9ff !important; }
     .kpi-btn-card.kpi-active { border: 2px solid #0284c7 !important; background-color: #f0f9ff !important; box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.1) !important; }
     .kpi-btn-card:focus-visible { outline: 3px solid rgba(2, 132, 199, 0.35); outline-offset: 2px; }
@@ -1418,7 +1419,7 @@ var addInConstructor = function (geotabApi, state, callback) {
   var usersById = {}, rulesById = {}, diagById = {}, currentReportRows = [];
   var loadedCatalogItems = []; 
   var sourceGroupSchedules = [];
-  // La tabla de activos NO se renderiza hasta que el usuario presione "Filtrar / Mostrar datos"
+    // La tabla de activos se carga desde el botón de visualización del módulo activo.
   var tableRenderAllowed = false;
   var REPORT_LINK_HASH = '#customReportSchedule,id:';
   var activeBulkTokens = [];
@@ -4420,7 +4421,7 @@ ENTRADAS
       ];
       kpiCardIds.forEach(function(id, index) {
         var card = $(id);
-        if (card) card.style.display = mod === 'valid' || (mod === 'certi' && index < 4) ? 'block' : 'none';
+        if (card) card.classList.toggle('kpi-module-hidden', !(mod === 'valid' || (mod === 'certi' && index < 4)));
       });
     }
     if($('cgps-mass-value-input')) $('cgps-mass-value-input').value = '';
@@ -4967,10 +4968,10 @@ ENTRADAS
 
   async function renderList() {
     // Evitar construir miles de filas al entrar a un módulo: solo mostrar placeholder
-    // hasta que el usuario presione el botón "Filtrar / Mostrar datos".
+    // hasta que el usuario presione "Visualizar tabla".
     if (!tableRenderAllowed) {
       if ($('cgps-listbody')) {
-        $('cgps-listbody').innerHTML = '<tr><td colspan="16" style="text-align:center; padding: 28px; color:#64748b;">Haga clic en <b>🔍 Filtrar / Mostrar datos</b> para cargar la tabla de activos.</td></tr>';
+      $('cgps-listbody').innerHTML = '<tr><td colspan="16" style="text-align:center; padding: 28px; color:#64748b;">Haga clic en <b>📋 Visualizar tabla</b> para cargar la tabla de activos.</td></tr>';
       }
       return;
     }
