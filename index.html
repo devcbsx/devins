@@ -390,19 +390,16 @@
       </div>
 
       <div id="hdr-actions-certi" style="display: none; gap: 8px;">
-        <button id="certi-btn-view-table" type="button" class="cgps-btn cgps-btn-white">📋 Visualizar tabla</button>
         <button id="cgps-btn-doc" type="button" class="cgps-btn cgps-btn-white">📄 Generar Word (ANEXO N°01)</button>
         <button id="cgps-btn-mail" type="button" class="cgps-btn cgps-btn-secondary">Generar Texto Legal</button>
       </div>
 
       <div id="hdr-actions-master" style="display: none; gap: 8px;">
-        <button id="master-btn-view-table" type="button" class="cgps-btn cgps-btn-white">📋 Visualizar tabla</button>
         <button id="master-btn-excel" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">📊 Exportar XLSX</button>
       </div>
 
       <div id="hdr-actions-valid" style="display: none; gap: 8px;">
               <button id="testn-btn-refresh-mod" type="button" class="cgps-btn cgps-btn-white" style="font-weight: 700; font-size: 12px;">🔄 Sincronizar</button>
-              <button id="cgps-btn-view" type="button" class="cgps-btn cgps-btn-primary" style="font-weight:700;">📋 Visualizar tabla</button>
               <button id="valid-btn-excel" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">📊 Exportar XLSX</button>
               <button id="cgps-btn-clear-all" type="button" class="cgps-btn cgps-btn-outline" title="Restablece filtros y selección de activos" style="font-weight:700;">🧹 Restablecer filtros</button>
               <button id="cgps-btn-inject-params" type="button" class="cgps-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; font-weight: 800; font-size: 13px; padding: 10px 18px; border-radius: 8px; box-shadow: 0 3px 6px -1px rgba(16, 185, 129, 0.35); height: 42px;">Aplicar 5 parámetros</button>
@@ -433,6 +430,9 @@
           </div>
           <button id="master-btn-custom-range" type="button" class="cgps-btn cgps-btn-secondary" style="height: 38px;">Aplicar Rango</button>
           <button id="master-btn-reset-dates" type="button" class="cgps-btn cgps-btn-outline" style="height: 38px;">Mostrar Todos</button>
+          <div style="height: 24px; width: 1px; background-color: #e2e8f0;"></div>
+          <button id="master-btn-select-all" type="button" class="cgps-btn cgps-btn-primary" style="height: 38px;">✅ Seleccionar todos los registros</button>
+          <button id="master-btn-deselect-all" type="button" class="cgps-btn cgps-btn-outline" style="height: 38px;">Desmarcar todos</button>
         </div>
       </div>
     </div>
@@ -1421,8 +1421,6 @@ var addInConstructor = function (geotabApi, state, callback) {
   var usersById = {}, rulesById = {}, diagById = {}, currentReportRows = [];
   var loadedCatalogItems = []; 
   var sourceGroupSchedules = [];
-    // La tabla de activos se carga desde el botón de visualización del módulo activo.
-  var tableRenderAllowed = false;
   var REPORT_LINK_HASH = '#customReportSchedule,id:';
   var activeBulkTokens = [];
   var activeModule = 'hub';
@@ -4411,9 +4409,6 @@ ENTRADAS
 
   function switchView(mod) {
     activeModule = mod;
-    // Cada entrada de módulo deja la tabla en espera; la precarga de datos y KPI
-    // ocurre aparte y no debe reconstruir filas al navegar.
-    tableRenderAllowed = false;
     resetAllFilters();
     var kpiGridForModule = $('sec-kpi-container');
     if (kpiGridForModule) {
@@ -4971,36 +4966,9 @@ ENTRADAS
     }
   }
 
-  function showActiveModuleTable() {
-    if (activeModule !== 'certi' && activeModule !== 'valid' && activeModule !== 'master') return;
-    var btn = activeModule === 'certi' ? $('certi-btn-view-table') : (activeModule === 'master' ? $('master-btn-view-table') : $('cgps-btn-view'));
-    var original = btn ? btn.textContent : '';
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = '⏳ Preparando tabla...';
-    }
-    tableRenderAllowed = true;
-    renderHeader();
-    renderList();
-    if ($('sec-table-container')) $('sec-table-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = original;
-    }
-    setMsg('✅ Tabla actualizada con ' + all.length + ' activos precargados.');
-  }
+  
 
   async function renderList() {
-    // Evitar construir miles de filas al entrar a un módulo: solo mostrar placeholder
-    // hasta que el usuario presione "Visualizar tabla".
-    if (!tableRenderAllowed) {
-      if ($('cgps-listbody')) {
-      $('cgps-listbody').innerHTML = '<tr><td colspan="16" style="text-align:center; padding: 28px; color:#64748b;">Los datos están precargados. Haga clic en <b>📋 Visualizar tabla</b> para actualizar la tabla de este módulo.</td></tr>';
-      }
-      updateKPIs();
-      highlightKpiCards();
-      return;
-    }
     var html = '';
 
     all.forEach(function (r) {
@@ -5439,6 +5407,7 @@ ENTRADAS
         });
 
         rebuildRows();
+        renderList();
         populateGeneralParentGroupsDropdown();
         populateUserGroupsDropdown();
         populateFlashDatalists();
@@ -5453,7 +5422,8 @@ ENTRADAS
         if (vinsToAutoDecode.length > 0) {
           decodeVinsForDevices(vinsToAutoDecode).then(function() {
             rebuildRows();
-            setMsg('✅ Datos precargados: ' + all.length + ' activos y VINs decodificados. La tabla no se actualizó.');
+            renderList();
+            setMsg('✅ ' + all.length + ' activos sincronizados y VINs decodificados correctamente.');
           }).catch(function(e) {
             console.warn('Decodificación parcial:', e);
           });
@@ -5654,6 +5624,24 @@ ENTRADAS
       activeDateRange = null;
       renderList();
       setMsg('Filtros de fecha restablecidos.');
+    });
+  }
+
+  if ($('master-btn-select-all')) {
+    $('master-btn-select-all').addEventListener('click', function() {
+      // Seleccionar todos los registros visibles (respetando filtros activos)
+      var rows = getActiveRowsForModule().filter(function(r) { return isRowMatchingFilters(r); });
+      rows.forEach(function(r) { selected[r.id] = true; });
+      renderList();
+      setMsg('✅ ' + rows.length + ' registro(s) seleccionado(s).');
+    });
+  }
+
+  if ($('master-btn-deselect-all')) {
+    $('master-btn-deselect-all').addEventListener('click', function() {
+      selected = {};
+      renderList();
+      setMsg('Selección desmarcada.');
     });
   }
 
@@ -5907,9 +5895,6 @@ ENTRADAS
     });
   }
 
-  if ($('cgps-btn-view')) $('cgps-btn-view').addEventListener('click', showActiveModuleTable);
-  if ($('certi-btn-view-table')) $('certi-btn-view-table').addEventListener('click', showActiveModuleTable);
-  if ($('master-btn-view-table')) $('master-btn-view-table').addEventListener('click', showActiveModuleTable);
 
   if ($('cgps-btn-clear-all')) {
     $('cgps-btn-clear-all').addEventListener('click', function() {
@@ -5993,14 +5978,14 @@ ENTRADAS
   if ($('btn-mod-create-user')) $('btn-mod-create-user').addEventListener('click', function() { switchView('create-user'); });
   if ($('testn-btn-back')) $('testn-btn-back').addEventListener('click', function() { switchView('hub'); });
 
-  // Sincronizar precarga datos de Geotab; la tabla se actualiza solo al pulsar Visualizar tabla.
+  // Sincronizar recarga datos de Geotab y refresca la tabla del módulo activo.
   if ($('testn-btn-refresh-mod')) {
     $('testn-btn-refresh-mod').addEventListener('click', function() {
       var btn = this;
       var originalText = btn.textContent;
       btn.disabled = true;
       btn.textContent = '⏳ Sincronizando...';
-      // load() actualiza los datos en memoria y los KPI, pero deja la tabla como está.
+      // load() actualiza datos, KPI y tabla del módulo activo.
       Promise.resolve(load()).then(function() {
         // Refrescar vistas según el módulo activo
         if (activeModule === 'reports') {
@@ -6011,9 +5996,14 @@ ENTRADAS
           if (typeof populateGeneralParentGroupsDropdown === 'function') populateGeneralParentGroupsDropdown();
           if (typeof populateRenameParentGroupsDropdown === 'function') populateRenameParentGroupsDropdown();
         }
+        // load() ya llama a renderList(); asegurar tabla actualizada en módulos con tabla de activos
+        if (activeModule === 'valid' || activeModule === 'certi' || activeModule === 'master') {
+          if (typeof renderHeader === 'function') renderHeader();
+          if (typeof renderList === 'function') renderList();
+        }
         btn.disabled = false;
         btn.textContent = originalText;
-        setMsg('✅ Datos de Geotab precargados. Pulsa «Visualizar tabla» cuando quieras reflejar los cambios.');
+        setMsg('✅ Datos de Geotab sincronizados y tabla actualizada.');
       }).catch(function(err) {
         btn.disabled = false;
         btn.textContent = originalText;
