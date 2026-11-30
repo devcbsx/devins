@@ -1431,7 +1431,7 @@ var addInConstructor = function (geotabApi, state, callback) {
   var activeVehicleTypeFilter = 'all'; 
   var activeAssignmentFilter = 'all';
 
-  var activeDateRange = null;
+  var activeDateRange = {}; // por módulo: { valid: r, certi: r, master: r }
   var databaseName = "divemotor";
 
   var currentSelectedReportObj = null;
@@ -1831,7 +1831,7 @@ var addInConstructor = function (geotabApi, state, callback) {
     activeFieldMissingFilter = 'all';
     activeVehicleTypeFilter = 'all';
     activeAssignmentFilter = 'all';
-    activeDateRange = null;
+    activeDateRange['master'] = null;
 
     if ($('cgps-filter')) $('cgps-filter').value = '';
     if ($('cgps-filter-field')) $('cgps-filter-field').value = 'all';
@@ -4654,8 +4654,9 @@ ENTRADAS
       if (activeVehicleTypeFilter === 'otrostipos' && (!tv || tv === 'sin tipo' || tv === 'sin tipo vehiculo' || tv.indexOf('remolcador') >= 0 || tv.indexOf('tractor') >= 0 || tv.indexOf('volquete') >= 0)) return false;
     }
 
-    if (activeDateRange) {
-      if (!r.activeFromRaw || r.activeFromRaw < activeDateRange.start || r.activeFromRaw > activeDateRange.end) {
+    var range = activeDateRange[activeModule];
+    if (range) {
+      if (!r.activeFromRaw || r.activeFromRaw < range.start || r.activeFromRaw > range.end) {
         return false;
       }
     }
@@ -5561,7 +5562,7 @@ ENTRADAS
       startOfWeek.setDate(now.getDate() - distanceToMonday);
       startOfWeek.setHours(0,0,0,0);
 
-      activeDateRange = { start: startOfWeek, end: new Date() };
+      activeDateRange[activeModule] = { start: startOfWeek, end: new Date() };
       renderList();
       setMsg('Filtrado: Esta semana al corte.');
     });
@@ -5583,7 +5584,7 @@ ENTRADAS
   if ($('master-btn-week-current')) {
     $('master-btn-week-current').addEventListener('click', function() {
       var r = getWeekRange(0);
-      activeDateRange = r;
+      activeDateRange[activeModule] = r;
       renderList();
       setMsg('Filtrado: Semana actual (Lun ' + fmtDate(r.start.toISOString()) + ' – Dom ' + fmtDate(r.end.toISOString()) + ').');
     });
@@ -5592,7 +5593,7 @@ ENTRADAS
   if ($('master-btn-week-prev')) {
     $('master-btn-week-prev').addEventListener('click', function() {
       var r = getWeekRange(-1);
-      activeDateRange = r;
+      activeDateRange[activeModule] = r;
       renderList();
       setMsg('Filtrado: Semana pasada (Lun ' + fmtDate(r.start.toISOString()) + ' – Dom ' + fmtDate(r.end.toISOString()) + ').');
     });
@@ -5611,7 +5612,7 @@ ENTRADAS
       var start = new Date(fromVal + 'T00:00:00');
       var end = new Date(toVal + 'T23:59:59');
 
-      activeDateRange = { start: start, end: end };
+      activeDateRange[activeModule] = { start: start, end: end };
       renderList();
       setMsg('Rango personalizado aplicado.');
     });
@@ -5621,7 +5622,7 @@ ENTRADAS
     $('master-btn-reset-dates').addEventListener('click', function() {
       $('master-date-from').value = '';
       $('master-date-to').value = '';
-      activeDateRange = null;
+      activeDateRange[activeModule] = null;
       renderList();
       setMsg('Filtros de fecha restablecidos.');
     });
@@ -5914,7 +5915,7 @@ ENTRADAS
       activeFieldMissingFilter = 'all';
       activeVehicleTypeFilter = 'all';
       activeAssignmentFilter = 'all';
-      activeDateRange = null;
+      activeDateRange[activeModule] = null;
       updateMassInputPlaceholder();
       renderList();
       setMsg('🧹 Campos limpiados correctamente.');
