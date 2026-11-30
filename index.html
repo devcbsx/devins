@@ -996,12 +996,12 @@
   var state = this || {};
   state.isIframe = false;
   try {
-    isIframe = (window.self !== window.top);
+    state.isIframe = (window.self !== window.top);
   } catch (e) {
-    isIframe = true;
+    state.isIframe = true;
   }
 
-  if (!isIframe) {
+  if (!state.isIframe) {
     state.topLevelHostAllowed = false;
     try {
       state.selfUrl = new URL(window.location.href);
