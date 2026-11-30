@@ -928,6 +928,14 @@
                   <option value="grupos">Grupos</option>
                 </select>
                 <input type="text" id="cgps-filter" class="cgps-input" placeholder="🔍 Buscar activo..." style="flex: 1; height: 34px;">
+              
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button id="cgps-btn-grupos-2" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 32px; padding: 4px 18px; border-radius: 6px; font-size: 11px;">2 grupos asignados</button>
+                <button id="cgps-btn-grupos-mas-2" type="button" class="cgps-btn cgps-btn-outline" style="height: 32px; padding: 4px 18px; border-radius: 6px; font-size: 11px;">+2 grupos</button>
+              </div>
+              <div style="display: flex; justify-content: center; padding-right: 2px;">
+                <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
               </div>
               <div style="display: flex; justify-content: center; padding-right: 2px;">
                 <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
@@ -1427,7 +1435,8 @@ var addInConstructor = function (geotabApi, state, callback) {
   
   var activeUnitFilter = 'all'; 
   var activeParamFilter = 'all';
-  var activeFieldMissingFilter = 'all'; 
+  var activeFieldMissingFilter = 'all';
+  var activeGroupCountFilter = 'all'; 
   var activeVehicleTypeFilter = 'all'; 
   var activeAssignmentFilter = 'all';
 
@@ -4633,6 +4642,9 @@ ENTRADAS
     if (activeUnitFilter === 'noFecha' && r.fechaActivacionServicio) return false;
     if (activeUnitFilter === 'selected' && !selected[r.id]) return false;
 
+    if (activeGroupCountFilter === 'exact-2' && (r.groups || []).length !== 2) return false;
+    if (activeGroupCountFilter === 'more-than-2' && (r.groups || []).length <= 2) return false;
+
     if (activeModule === 'valid') {
       if (activeAssignmentFilter === 'unassigned' && !r.isUnassigned) return false;
       if (activeAssignmentFilter === 'assigned' && r.isUnassigned) return false;
@@ -6031,6 +6043,30 @@ ENTRADAS
         renderList();
         updateKPIs();
       }
+    });
+  }
+
+  if ($('cgps-btn-grupos-2')) {
+    $('cgps-btn-grupos-2').addEventListener('click', function() {
+      if (activeGroupCountFilter === 'exact-2') {
+        activeGroupCountFilter = 'all';
+      } else {
+        activeGroupCountFilter = 'exact-2';
+      }
+      renderList();
+      setMsg('Filtrando: exactamente 2 grupos asignados (' + (activeGroupCountFilter === 'exact-2' ? 'activo' : 'desactivado') + ').');
+    });
+  }
+
+  if ($('cgps-btn-grupos-mas-2')) {
+    $('cgps-btn-grupos-mas-2').addEventListener('click', function() {
+      if (activeGroupCountFilter === 'more-than-2') {
+        activeGroupCountFilter = 'all';
+      } else {
+        activeGroupCountFilter = 'more-than-2';
+      }
+      renderList();
+      setMsg('Filtrando: más de 2 grupos asignados (' + (activeGroupCountFilter === 'more-than-2' ? 'activo' : 'desactivado') + ').');
     });
   }
 
