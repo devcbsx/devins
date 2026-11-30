@@ -993,7 +993,8 @@
 <script>
 (function checkAllowedEnvironment() {
   // 1. Bloqueo de acceso directo fuera de un iframe (si abren la URL de GitHub Pages directamente)
-  var isIframe = false;
+  var state = this || {};
+  state.isIframe = false;
   try {
     isIframe = (window.self !== window.top);
   } catch (e) {
@@ -1001,9 +1002,9 @@
   }
 
   if (!isIframe) {
-    var topLevelHostAllowed = false;
+    state.topLevelHostAllowed = false;
     try {
-      var selfUrl = new URL(window.location.href);
+      state.selfUrl = new URL(window.location.href);
       topLevelHostAllowed = selfUrl.protocol === "https:" &&
                             selfUrl.hostname.toLowerCase() === "user.copiloto.app";
     } catch (e) {
@@ -1026,19 +1027,19 @@
   // 2. Validación del dominio ancestro: debe incluir https://user.copiloto.app
   //    Se revisan TODOS los ancestros (no solo el primero), porque MyGeotab puede
   //    cargar el Add-In dentro de una cadena de iframes.
-  var isAllowedOrigin = false;
+  state.isAllowedOrigin = false;
   try {
-    var origins = window.location.ancestorOrigins || [];
-    var candidateOrigins = [];
+    state.origins = window.location.ancestorOrigins || [];
+    state.candidateOrigins = [];
 
-    for (var i = 0; i < origins.length; i++) {
+    for (state.i = 0; i < origins.length; i++) {
       candidateOrigins.push(String(origins[i] || ""));
     }
     if (document.referrer) {
       candidateOrigins.push(String(document.referrer));
     }
 
-    for (var j = 0; j < candidateOrigins.length; j++) {
+    for (state.j = 0; j < candidateOrigins.length; j++) {
       try {
         var parsedOrigin = new URL(candidateOrigins[j]);
         if (parsedOrigin.protocol === "https:" &&
@@ -1287,7 +1288,7 @@ var addInConstructor = function (geotabApi, state, callback) {
 
   // Credencial de acceso protegida con hash SHA-256 (Ocultación en GitHub y cliente)
   // Usuario autorizado de forma exclusiva: ejecutivo.cuentas13@navisaf.pe
-  var PASS_HASH = "0cd6130567f2d3268e05a7a640af1609b34960ad852804e724aa58f7e2ef34e9";
+  state.PASS_HASH = "0cd6130567f2d3268e05a7a640af1609b34960ad852804e724aa58f7e2ef34e9";
 
   async function sha256Hex(msg) {
     if (window.crypto && window.crypto.subtle) {
@@ -1404,7 +1405,7 @@ var addInConstructor = function (geotabApi, state, callback) {
             return;
           }
           var h = await sha256Hex(val);
-          var PASS_HASH = "0cd6130567f2d3268e05a7a640af1609b34960ad852804e724aa58f7e2ef34e9";
+          state.PASS_HASH = "0cd6130567f2d3268e05a7a640af1609b34960ad852804e724aa58f7e2ef34e9";
           if (h === PASS_HASH) {
             $('testn-login-overlay').style.display = 'none';
             $('cgps-root').style.display = 'block';
