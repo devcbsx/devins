@@ -941,9 +941,6 @@
               <div style="display: flex; justify-content: center; padding-right: 2px;">
                 <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
               </div>
-              <div style="display: flex; justify-content: center; padding-right: 2px;">
-                <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
-              </div>
             </div>
 
             <!-- SEPARADOR VERTICAL 1 -->
@@ -1684,14 +1681,19 @@ var addInConstructor = function (geotabApi, state, callback) {
     return isDeviceArchived(d) || isSinSeguimientoDevice(d);
   }
 
-  function getGroupsList(d) {
-    var gs = d.groups || [];
+  function getVisibleGroupsList(d) {
+    var gs = d && Array.isArray(d.groups) ? d.groups : [];
     var names = [];
-    for (var i = 0; i < gs.length; i++) { 
-      var g = groupsById[gs[i].id]; 
-      if (g && g.name && !/^Group/.test(g.id)) names.push(g.name.trim()); 
+    for (var i = 0; i < gs.length; i++) {
+      var groupId = gs[i] && gs[i].id;
+      var g = groupId ? groupsById[groupId] : null;
+      if (g && g.name && !/^Group/.test(g.id)) names.push(g.name.trim());
     }
-    return names.join(', ');
+    return names;
+  }
+
+  function getGroupsList(d) {
+    return getVisibleGroupsList(d).join(', ');
   }
 
   /**
@@ -1782,6 +1784,7 @@ var addInConstructor = function (geotabApi, state, callback) {
       }
     });
 
+    var visibleGroups = getVisibleGroupsList(d);
     var row = {
       id: d.id,
       rawDevice: d,
@@ -1799,7 +1802,8 @@ var addInConstructor = function (geotabApi, state, callback) {
       marca: marcaVal,
       modelo: modeloVal,
       anio: anioVal,
-      grupos: getGroupsList(d),
+      grupos: visibleGroups.join(', '),
+      groupCount: visibleGroups.length,
       rawGroupIds: (d.groups || []).map(function(g){ return g.id; }),
       paramCount: paramStatus.count,
       paramMissing: paramStatus.missing,
@@ -1923,9 +1927,8 @@ var addInConstructor = function (geotabApi, state, callback) {
     var cGroupsExact2 = 0, cGroupsMore2 = 0;
 
     rowsToCount.forEach(function (r) {
-      var groupCount = Array.isArray(r.groups) ? r.groups.length : 0;
-      if (groupCount === 2) cGroupsExact2++;
-      else if (groupCount > 2) cGroupsMore2++;
+      if (r.groupCount === 2) cGroupsExact2++;
+      else if (r.groupCount > 2) cGroupsMore2++;
 
       if (r.paramCount === 5) countFull++;
       else countLess5++;
@@ -4664,8 +4667,8 @@ ENTRADAS
     if (activeUnitFilter === 'noFecha' && r.fechaActivacionServicio) return false;
     if (activeUnitFilter === 'selected' && !selected[r.id]) return false;
 
-    if (activeGroupCountFilter === 'exact-2' && (r.groups || []).length !== 2) return false;
-    if (activeGroupCountFilter === 'more-than-2' && (r.groups || []).length <= 2) return false;
+    if (activeGroupCountFilter === 'exact-2' && r.groupCount !== 2) return false;
+    if (activeGroupCountFilter === 'more-than-2' && r.groupCount <= 2) return false;
 
     if (activeModule === 'valid') {
       if (activeAssignmentFilter === 'unassigned' && !r.isUnassigned) return false;
