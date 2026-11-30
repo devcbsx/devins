@@ -812,6 +812,14 @@
         <div class="cgps-kpi-title" id="kpi-title-2">SELECCIONADOS</div>
         <div class="cgps-kpi-value" id="kpi-val-2" style="color: #6366f1;">0</div>
       </div>
+      <div class="cgps-card kpi-btn-card kpi-module-hidden" id="kpi-card-groups-exact-2" role="button" tabindex="0" aria-pressed="false" title="Filtrar unidades con exactamente 2 grupos asignados">
+        <div class="cgps-kpi-title">2 GRUPOS ASIGNADOS</div>
+        <div class="cgps-kpi-value" id="kpi-val-groups-exact-2" style="color: #0284c7;">0</div>
+      </div>
+      <div class="cgps-card kpi-btn-card kpi-module-hidden" id="kpi-card-groups-more-2" role="button" tabindex="0" aria-pressed="false" title="Filtrar unidades con más de 2 grupos asignados">
+        <div class="cgps-kpi-title">MÁS DE 2 GRUPOS</div>
+        <div class="cgps-kpi-value" id="kpi-val-groups-more-2" style="color: #7c3aed;">0</div>
+      </div>
 
       <div class="cgps-card kpi-btn-card" id="kpi-card-4" title="Filtrar completos (5/5)">
         <div class="cgps-kpi-title">PARÁMETROS 5/5</div>
@@ -929,10 +937,6 @@
                 </select>
                 <input type="text" id="cgps-filter" class="cgps-input" placeholder="🔍 Buscar activo..." style="flex: 1; height: 34px;">
               
-              </div>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <button id="cgps-btn-grupos-2" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 32px; padding: 4px 18px; border-radius: 6px; font-size: 11px;">2 grupos asignados</button>
-                <button id="cgps-btn-grupos-mas-2" type="button" class="cgps-btn cgps-btn-outline" style="height: 32px; padding: 4px 18px; border-radius: 6px; font-size: 11px;">+2 grupos</button>
               </div>
               <div style="display: flex; justify-content: center; padding-right: 2px;">
                 <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
@@ -1840,6 +1844,7 @@ var addInConstructor = function (geotabApi, state, callback) {
     activeFieldMissingFilter = 'all';
     activeVehicleTypeFilter = 'all';
     activeAssignmentFilter = 'all';
+    activeGroupCountFilter = 'all';
     activeDateRange['master'] = null;
 
     if ($('cgps-filter')) $('cgps-filter').value = '';
@@ -1915,8 +1920,13 @@ var addInConstructor = function (geotabApi, state, callback) {
     var cNoAnualidad = 0, cNoEstado = 0, cNoRuc = 0, cNoRazon = 0;
     var cRemolcadores = 0, cVolquetes = 0, cSinTipo = 0, cOtrosTipos = 0;
     var cUnassigned = 0, cAssigned = 0;
+    var cGroupsExact2 = 0, cGroupsMore2 = 0;
 
     rowsToCount.forEach(function (r) {
+      var groupCount = Array.isArray(r.groups) ? r.groups.length : 0;
+      if (groupCount === 2) cGroupsExact2++;
+      else if (groupCount > 2) cGroupsMore2++;
+
       if (r.paramCount === 5) countFull++;
       else countLess5++;
 
@@ -1945,6 +1955,8 @@ var addInConstructor = function (geotabApi, state, callback) {
 
     if ($('kpi-val-unassigned')) $('kpi-val-unassigned').textContent = cUnassigned;
     if ($('kpi-val-assigned')) $('kpi-val-assigned').textContent = cAssigned;
+    if ($('kpi-val-groups-exact-2')) $('kpi-val-groups-exact-2').textContent = cGroupsExact2;
+    if ($('kpi-val-groups-more-2')) $('kpi-val-groups-more-2').textContent = cGroupsMore2;
 
     if (activeModule === 'certi' || activeModule === 'master') {
       $('kpi-card-4').style.display = 'none';
@@ -1956,6 +1968,8 @@ var addInConstructor = function (geotabApi, state, callback) {
       $('kpi-card-norazon').style.display = 'none';
       $('kpi-card-unassigned').style.display = 'none';
       $('kpi-card-assigned').style.display = 'none';
+      $('kpi-card-groups-exact-2').style.display = 'none';
+      $('kpi-card-groups-more-2').style.display = 'none';
 
       $('kpi-card-type-remolcadores').style.display = 'none';
       $('kpi-card-type-volquetes').style.display = 'none';
@@ -1979,6 +1993,8 @@ var addInConstructor = function (geotabApi, state, callback) {
       $('kpi-card-norazon').style.display = 'block';
       $('kpi-card-unassigned').style.display = 'block';
       $('kpi-card-assigned').style.display = 'block';
+      $('kpi-card-groups-exact-2').style.display = 'block';
+      $('kpi-card-groups-more-2').style.display = 'block';
 
       $('kpi-card-type-remolcadores').style.display = 'block';
       $('kpi-card-type-volquetes').style.display = 'block';
@@ -2007,12 +2023,13 @@ var addInConstructor = function (geotabApi, state, callback) {
       'kpi-card-sn-vin', 'kpi-card-novin', 'kpi-card-nosn', 'kpi-card-2', 'kpi-card-4', 
       'kpi-card-less5', 'kpi-card-noanualidad', 'kpi-card-noestado', 'kpi-card-noruc', 'kpi-card-norazon',
       'kpi-card-unassigned', 'kpi-card-assigned',
-      'kpi-card-type-remolcadores', 'kpi-card-type-volquetes', 'kpi-card-type-sintipo', 'kpi-card-type-otrostipos'
+      'kpi-card-type-remolcadores', 'kpi-card-type-volquetes', 'kpi-card-type-sintipo', 'kpi-card-type-otrostipos',
+      'kpi-card-groups-exact-2', 'kpi-card-groups-more-2'
     ].forEach(function(id) {
       if ($(id)) $(id).classList.remove('kpi-active');
     });
 
-    if (activeUnitFilter === 'all' && activeParamFilter === 'all' && activeFieldMissingFilter === 'all' && activeVehicleTypeFilter === 'all' && activeAssignmentFilter === 'all') {
+    if (activeUnitFilter === 'all' && activeParamFilter === 'all' && activeFieldMissingFilter === 'all' && activeVehicleTypeFilter === 'all' && activeAssignmentFilter === 'all' && activeGroupCountFilter === 'all') {
       if ($('kpi-card-sn-vin')) $('kpi-card-sn-vin').classList.add('kpi-active');
     } else {
       if (activeAssignmentFilter === 'unassigned' && $('kpi-card-unassigned')) $('kpi-card-unassigned').classList.add('kpi-active');
@@ -2021,6 +2038,8 @@ var addInConstructor = function (geotabApi, state, callback) {
       if (activeUnitFilter === 'withFecha' && $('kpi-card-novin')) $('kpi-card-novin').classList.add('kpi-active');
       if (activeUnitFilter === 'noFecha' && $('kpi-card-nosn')) $('kpi-card-nosn').classList.add('kpi-active');
       if (activeUnitFilter === 'selected' && $('kpi-card-2')) $('kpi-card-2').classList.add('kpi-active');
+      if (activeGroupCountFilter === 'exact-2' && $('kpi-card-groups-exact-2')) $('kpi-card-groups-exact-2').classList.add('kpi-active');
+      if (activeGroupCountFilter === 'more-than-2' && $('kpi-card-groups-more-2')) $('kpi-card-groups-more-2').classList.add('kpi-active');
 
       if (activeParamFilter === 'full' && $('kpi-card-4')) $('kpi-card-4').classList.add('kpi-active');
       if (activeParamFilter === 'less5' && $('kpi-card-less5')) $('kpi-card-less5').classList.add('kpi-active');
@@ -2035,6 +2054,8 @@ var addInConstructor = function (geotabApi, state, callback) {
       if (activeVehicleTypeFilter === 'sintipo' && $('kpi-card-type-sintipo')) $('kpi-card-type-sintipo').classList.add('kpi-active');
       if (activeVehicleTypeFilter === 'otrostipos' && $('kpi-card-type-otrostipos')) $('kpi-card-type-otrostipos').classList.add('kpi-active');
     }
+    if ($('kpi-card-groups-exact-2')) $('kpi-card-groups-exact-2').setAttribute('aria-pressed', activeGroupCountFilter === 'exact-2' ? 'true' : 'false');
+    if ($('kpi-card-groups-more-2')) $('kpi-card-groups-more-2').setAttribute('aria-pressed', activeGroupCountFilter === 'more-than-2' ? 'true' : 'false');
   }
 
   function setMsg(t, err) { 
@@ -4426,7 +4447,8 @@ ENTRADAS
         'kpi-card-sn-vin', 'kpi-card-novin', 'kpi-card-nosn', 'kpi-card-2',
         'kpi-card-4', 'kpi-card-less5', 'kpi-card-noanualidad', 'kpi-card-noestado',
         'kpi-card-noruc', 'kpi-card-norazon', 'kpi-card-unassigned', 'kpi-card-assigned',
-        'kpi-card-type-remolcadores', 'kpi-card-type-volquetes', 'kpi-card-type-sintipo', 'kpi-card-type-otrostipos'
+        'kpi-card-type-remolcadores', 'kpi-card-type-volquetes', 'kpi-card-type-sintipo', 'kpi-card-type-otrostipos',
+        'kpi-card-groups-exact-2', 'kpi-card-groups-more-2'
       ];
       kpiCardIds.forEach(function(id, index) {
         var card = $(id);
@@ -6046,29 +6068,27 @@ ENTRADAS
     });
   }
 
-  if ($('cgps-btn-grupos-2')) {
-    $('cgps-btn-grupos-2').addEventListener('click', function() {
-      if (activeGroupCountFilter === 'exact-2') {
-        activeGroupCountFilter = 'all';
-      } else {
-        activeGroupCountFilter = 'exact-2';
-      }
-      renderList();
-      setMsg('Filtrando: exactamente 2 grupos asignados (' + (activeGroupCountFilter === 'exact-2' ? 'activo' : 'desactivado') + ').');
-    });
+  function toggleGroupCountFilter(filterValue, label) {
+    activeGroupCountFilter = activeGroupCountFilter === filterValue ? 'all' : filterValue;
+    renderList();
+    highlightKpiCards();
+    var isActive = activeGroupCountFilter === filterValue;
+    setMsg((isActive ? 'Filtrando: ' : 'Filtro desactivado: ') + label + '.');
   }
 
-  if ($('cgps-btn-grupos-mas-2')) {
-    $('cgps-btn-grupos-mas-2').addEventListener('click', function() {
-      if (activeGroupCountFilter === 'more-than-2') {
-        activeGroupCountFilter = 'all';
-      } else {
-        activeGroupCountFilter = 'more-than-2';
+  ['kpi-card-groups-exact-2', 'kpi-card-groups-more-2'].forEach(function(id) {
+    var card = $(id);
+    if (!card) return;
+    var filterValue = id === 'kpi-card-groups-exact-2' ? 'exact-2' : 'more-than-2';
+    var label = filterValue === 'exact-2' ? 'exactamente 2 grupos asignados' : 'más de 2 grupos asignados';
+    card.addEventListener('click', function() { toggleGroupCountFilter(filterValue, label); });
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleGroupCountFilter(filterValue, label);
       }
-      renderList();
-      setMsg('Filtrando: más de 2 grupos asignados (' + (activeGroupCountFilter === 'more-than-2' ? 'activo' : 'desactivado') + ').');
     });
-  }
+  });
 
   if ($('cgps-sel-vis')) {
     $('cgps-sel-vis').addEventListener('click', function () {
