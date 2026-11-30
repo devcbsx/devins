@@ -886,95 +886,158 @@
     </div>
 
     <!-- CONTROLES UNIFICADOS BARRA TECH (DISEÑO DE 4 SECCIONES EN FILA) -->
-        <div id="<div id="sec-controls-container" class="cgps-card" style="margin-top: 12px; padding: 12px 16px; background: #ffffff;">
-  <!-- BARRA SUPERIOR: Acciones rápidas -->
-  <div style="display: flex; justify-content: flex-start; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
-    <button id="cgps-sel-vis" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 38px; padding: 0 24px; border-radius: 8px; font-size: 13px;">
-      ✅ Seleccionar visibles
-    </button>
-    <div style="width: 1px; height: 36px; background-color: #e2e8f0;"></div>
-    <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" style="height: 38px; padding: 0 20px; border-radius: 8px; font-size: 13px;">
-      ✕ Quitar selección
-    </button>
-  </div>
+        <div id="sec-controls-container" class="cgps-card" style="margin-top: 12px; padding: 12px 16px; background: #ffffff;">
+          <div style="display: flex; align-items: stretch; gap: 12px; width: 100%;">
 
-  <!-- CONTENEDOR PRINCIPAL: 3columnes -->
-  <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
+            <!-- SECCIÓN 0: BÚSQUEDA MASIVA -->
+            <div id="sec-bulk-container" style="display: flex; flex-direction: column; gap: 8px; flex: 1.2; min-width: 300px;">
+              <div style="display: flex; gap: 14px; align-items: stretch;">
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Búsqueda masiva de activos</div>
+                  <div style="display: flex; gap: 8px; align-items: flex-start;">
+                    <textarea id="cgps-bulk-input-std" class="cgps-textarea" placeholder="Pegue la lista de nombres de activos, placas, VINs o series..." rows="2" style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;"></textarea>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                      <button id="cgps-btn-bulk-std" type="button" class="cgps-btn cgps-btn-secondary" style="height: 34px;">Filtrar Masivo</button>
+                      <button id="cgps-btn-bulk-clear-std" type="button" class="cgps-btn cgps-btn-outline" title="Vacía esta lista y quita el filtro masivo" style="height: 34px;">Quitar filtro</button>
+                    </div>
+                  </div>
+                </div>
+                <div style="width: 2px; background: #0f172a; margin: 0 4px; align-self: stretch; min-height: 60px; opacity: 0.9;"></div>
+              </div>
+            </div>
 
-    <!-- COLUMNA IZQUIERDA: Búsqueda masiva -->
-    <div id="sec-bulk-container" style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 260px; min-width: 260px; max-width: 340px;">
-      <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Búsqueda masiva de activos</div>
-      <div style="display: flex; gap: 8px; align-items: stretch;">
-        <div style="flex: 1; min-width: 0;">
-          <textarea id="cgps-bulk-input-std" class="cgps-textarea" placeholder="Pegue la lista de nombres de activos, placas, VINs o series..." rows="2" style="width: 100%; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical;"></textarea>
+            <!-- SECCIÓN 1: BUSCAR VARIABLES -->
+            <div style="display: flex; flex-direction: column; gap: 8px; flex: 0.8; min-width: 260px;">
+              <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Buscar Variables</div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <select id="cgps-filter-field" class="cgps-input" style="width: 140px; font-weight: 600; color: #0284c7; background-color: #f0f9ff; border-color: #bae6fd; height: 34px;">
+                  <option value="all">[ Todos los campos ]</option>
+                  <option value="nombreActivo">Nombre del Activo</option>
+                  <option value="placa">Placa</option>
+                  <option value="vin">VIN</option>
+                  <option value="serialNumber"># Serie GPS</option>
+                  <option value="razon">Razón Social</option>
+                  <option value="ruc">RUC</option>
+                  <option value="estadoProvincia">Estado / Provincia</option>
+                  <option value="anualidad">Anualidad</option>
+                  <option value="tipoVehiculo">Tipo Vehículo</option>
+                  <option value="marca" class="opt-valid-only">Marca</option>
+                  <option value="modelo" class="opt-valid-only">Modelo</option>
+                  <option value="anio" class="opt-valid-only">Año</option>
+                  <option value="fechaActivacionServicio" class="opt-valid-only">Fecha Activ. Servicio</option>
+                  <option value="grupos">Grupos</option>
+                </select>
+                <input type="text" id="cgps-filter" class="cgps-input" placeholder="🔍 Buscar activo..." style="flex: 1; height: 34px;">
+              
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button id="cgps-btn-grupos-2" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 32px; padding: 4px 18px; border-radius: 6px; font-size: 11px;">2 grupos asignados</button>
+                <button id="cgps-btn-grupos-mas-2" type="button" class="cgps-btn cgps-btn-outline" style="height: 32px; padding: 4px 18px; border-radius: 6px; font-size: 11px;">+2 grupos</button>
+              </div>
+              <div style="display: flex; justify-content: center; padding-right: 2px;">
+                <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
+              </div>
+              <div style="display: flex; justify-content: center; padding-right: 2px;">
+                <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-outline" title="Quita la selección de activos" style="height: 32px; padding: 4px 18px; font-size: 11px; border-radius: 6px;">Quitar selección</button>
+              </div>
+            </div>
+
+            <!-- SEPARADOR VERTICAL 1 -->
+            <div style="width: 2px; background: #0f172a; margin: 0 6px; align-self: stretch; min-height: 60px; opacity: 0.9;"></div>
+
+            <!-- SECCIÓN 2: MODIFICAR VARIABLES -->
+            <div style="display: flex; flex-direction: column; gap: 8px; flex: 1.0; min-width: 280px;">
+              <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Modificar Variables</div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button id="cgps-sel-vis" type="button" class="cgps-btn cgps-btn-outline" style="height: 34px; padding: 6px 14px; font-size: 11px; white-space: nowrap; border-radius: 6px;">Seleccionar visibles</button>
+                <select id="cgps-mass-field-select" class="cgps-input" style="flex: 1; font-weight: 600; color: #0f172a; height: 34px;">
+                  <option value="razon">Razón Social</option>
+                  <option value="ruc">RUC</option>
+                  <option value="nombreActivo" class="opt-valid-only">Nombre del Activo</option>
+                  <option value="placa" class="opt-valid-only">Placa</option>
+                  <option value="estadoProvincia" class="opt-valid-only">Estado / Provincia</option>
+                  <option value="anualidad" class="opt-valid-only">Anualidad</option>
+                  <option value="tipoVehiculo" class="opt-valid-only">Tipo Vehículo</option>
+                  <option value="marca" class="opt-valid-only">Marca</option>
+                  <option value="modelo" class="opt-valid-only">Modelo</option>
+                  <option value="anio" class="opt-valid-only">Año</option>
+                  <option value="fechaActivacionServicio" class="opt-valid-only">Fecha Activ. Servicio</option>
+                </select>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="text" id="cgps-mass-value-input" class="cgps-input" placeholder="Razón Social..." style="flex: 1; height: 34px;">
+                <button id="cgps-btn-apply-mass-unified" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 34px; padding: 6px 16px; white-space: nowrap; border-radius: 6px;">Guardar</button>
+              </div>
+            </div>
+
+            <!-- SEPARADOR VERTICAL 2 -->
+            <div style="width: 2px; background: #0f172a; margin: 0 6px; align-self: stretch; min-height: 60px; opacity: 0.9;"></div>
+
+            <!-- SECCIÓN 3: GESTIÓN MASIVA DE GRUPOS -->
+            <div style="display: flex; flex-direction: column; gap: 8px; flex: 0.8; min-width: 240px;">
+              <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Gestión Masiva de Grupos</div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="text" id="cgps-group-search" class="cgps-input" placeholder="🔍 Buscar grupo..." style="flex: 1; min-width: 0; height: 34px; font-size: 11px;">
+                <select id="cgps-group-select" class="cgps-input" style="flex: 1; min-width: 0; height: 34px; font-size: 11px;">
+                  <option value="">-- Seleccionar grupo --</option>
+                </select>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button id="cgps-btn-add-group" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px; white-space: nowrap; border-radius: 6px;">+ Añadir</button>
+                <button id="cgps-btn-remove-group" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px; white-space: nowrap; border-radius: 6px;">- Quitar</button>
+              </div>
+              <div id="cgps-group-status" style="font-size: 11px; font-weight: 600; min-height: 16px;"></div>
+            </div>
+
+          </div>
+        <!-- SECCIÓN: EDICIÓN MASIVA POR LISTA 2 COLUMNAS -->
+        <div id="sec-pair-edit" class="cgps-card" style="margin-top: 12px; padding: 12px 16px; background: #f8fafc; border: 1px solid #bae6fd;">
+          <div style="font-size: 12px; font-weight: 700; color: #0369a1; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            ✏️ Edición Masiva por Lista (2 columnas: buscar → reemplazar)
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start;">
+            <div style="flex: 2; min-width: 320px;">
+              <div style="font-size: 11px; color: #475569; margin-bottom: 4px;">Pegue la lista: columna 1 = valor a buscar, columna 2 = valor a reemplazar (separados por tab, coma o espacio)</div>
+              <textarea id="pair-edit-input" class="cgps-textarea" rows="5" placeholder="3AKJG3DV1TDWK2697	THA-924&#10;3AKJHPDV0VSWZ1271	CHK-718" style="width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 11px;"></textarea>
+            </div>
+            <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px;">
+              <div>
+                <label style="font-size: 11px; font-weight: 700; color: #0f172a; display: block; margin-bottom: 3px;">Buscar por:</label>
+                <select id="pair-edit-search-field" class="cgps-input" style="width: 100%; height: 34px; font-size: 11px;">
+                  <option value="vin">VIN</option>
+                  <option value="placa">Placa</option>
+                  <option value="serialNumber"># Serie GPS</option>
+                  <option value="nombreActivo">Nombre del Activo</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size: 11px; font-weight: 700; color: #0f172a; display: block; margin-bottom: 3px;">Reemplazar en:</label>
+                <select id="pair-edit-target-field" class="cgps-input" style="width: 100%; height: 34px; font-size: 11px;">
+                  <option value="placa">Placa</option>
+                  <option value="razon">Razón Social</option>
+                  <option value="ruc">RUC</option>
+                  <option value="estadoProvincia">Estado / Provincia</option>
+                  <option value="anualidad">Anualidad</option>
+                  <option value="tipoVehiculo">Tipo Vehículo</option>
+                  <option value="fechaActivacionServicio">Fecha Activ. Servicio</option>
+                  <option value="nombreActivo">Nombre del Activo</option>
+                </select>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button id="pair-edit-preview" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px;">👁 Vista previa</button>
+                <button id="pair-edit-apply" type="button" class="cgps-btn cgps-btn-primary" style="flex: 1; height: 34px; font-size: 11px;">💾 Aplicar</button>
+              </div>
+            </div>
+          </div>
+          <div id="pair-edit-status" style="font-size: 11px; font-weight: 600; min-height: 18px; margin-top: 8px;"></div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 80px;">
-          <button id="cgps-btn-bulk-std" type="button" class="cgps-btn cgps-btn-secondary" style="height: 36px; font-weight: 600;">Filtrar</button>
-          <button id="cgps-btn-bulk-clear-std" type="button" class="cgps-btn cgps-btn-outline" style="height: 36px;">Limpiar</button>
+
         </div>
-      </div>
-    </div>
 
-    <!-- COLUMNA CENTRAL: Buscar + Modificar Variables -->
-    <div style="display: flex; flex-direction: column; gap: 8px; flex: 2 1 300px; min-width: 300px; max-width: 500px;">
-      <!-- Buscar Variables -->
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 4px; letter-spacing: -0.2px;">Buscar Variables</div>
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <select id="cgps-filter-field" class="cgps-input" style="width: 130px; font-weight: 600; height: 34px; padding: 6px 10px; border-radius: 6px;">
-            <option value="all">[ Todos ]</option>
-            <option value="nombreActivo">Nombre Activo</option>
-            <option value="placa">Placa</option>
-            <option value="vin">VIN</option>
-            <option value="serialNumber"># Serie</option>
-            <option value="razon">Razón Social</option>
-            <option value="ruc">RUC</option>
-            <option value="grupos">Grupos</option>
-          </select>
-          <input type="text" id="cgps-filter" class="cgps-input" placeholder="🔍 Buscar..." style="flex: 1; height: 34px; padding: 6px 10px; border-radius: 6px;">
-        </div>
-      </div>
+    <div id="cgps-msg" class="cgps-msg" style="margin-bottom: 8px;"></div>
 
-      <!-- Modificar Variables -->
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 4px; letter-spacing: -0.2px;">Modificar Variables</div>
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <select id="cgps-mass-field-select" class="cgps-input" style="flex: 1; font-weight: 600; height: 34px; padding: 6px 10px; border-radius: 6px;">
-            <option value="razon">Razón Social</option>
-            <option value="ruc">RUC</option>
-            <option value="nombreActivo">Nombre Activo</option>
-            <option value="placa">Placa</option>
-          </select>
-          <input type="text" id="cgps-mass-value-input" class="cgps-input" placeholder="Nuevo valor..." style="flex: 1; height: 34px; padding: 6px 10px; border-radius: 6px;">
-          <button id="cgps-btn-apply-mass-unified" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 36px; padding: 6px 18px; border-radius: 6px;">Guardar</button>
-        </div>
-      </div>
-    </div>
-
-    
-    <!-- SECCIÓN 3: FILTRO POR CANTIDAD DE GRUPOS -->
-    <div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 200px; min-width: 200px;">
-      <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Filtro por Grupos</div>
-      <div style="display: flex; gap: 8px; align-items: center;">
-        <button id="cgps-btn-grupos-2" type="button" class="cgps-btn cgps-btn-primary" style="height: 34px; padding: 6px 14px; font-size: 11px; border-radius: 6px;">2 grupos</button>
-        <button id="cgps-btn-grupos-mas-2" type="button" class="cgps-btn cgps-btn-outline" style="height: 34px; padding: 6px 14px; font-size: 11px; border-radius: 6px;">+2 grupos</button>
-      </div>
-    </div><!-- COLUMNA DERECHA: Gestión Masiva de Grupos -->
-    <div id="sec-mass-group-container" style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 220px; min-width: 220px; max-width: 340px;">
-      <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Gestión Masiva de Grupos</div>
-      <div style="display: flex; gap: 8px; align-items: stretch;">
-        <input type="text" id="cgps-group-search" class="cgps-input" placeholder="Buscar grupo..." style="flex: 1; height: 34px; padding: 6px 10px; border-radius: 6px;">
-        <select id="cgps-group-select" class="cgps-input" style="width: 120px; height: 34px; padding: 6px 8px; border-radius: 6px;">
-          <option value="all">[ Todos ]</option>
-          <option value="activos">Activos</option>
-          <option value="inactivos">Inactivos</option>
-        </select>
-        <button id="cgps-btn-apply-group" type="button" class="cgps-btn cgps-btn-primary" style="height: 36px; padding: 6px 14px; font-weight: 600; border-radius: 6px;">Aplicar</button>
-      </div>
-    </div>
-
-  </div>
-</div>sec-table-container" class="cgps-table-container" style="margin-top: 0;">
+    <!-- TABLA PROFESIONAL TECH -->
+    <div id="sec-table-container" class="cgps-table-container" style="margin-top: 0;">
       <div class="cgps-table-scroll">
         <table class="cgps-table">
           <thead id="cgps-table-head"></thead>
