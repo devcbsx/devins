@@ -875,6 +875,19 @@
       </div>
     </div>
 
+    <div id="sec-valid-date-filter" class="cgps-card valid-date-filter" style="display: none; margin-top: 12px; padding: 10px 14px;">
+      <div class="valid-date-filter-title">Filtrar por fecha</div>
+      <select id="valid-date-field" class="cgps-input" aria-label="Columna de fecha para filtrar">
+        <option value="installed">Instalado desde</option>
+        <option value="service">Fecha Activ. Servicio</option>
+      </select>
+      <label class="valid-date-input"><span>Desde</span><input type="date" id="valid-date-from" class="cgps-input"></label>
+      <label class="valid-date-input"><span>Hasta</span><input type="date" id="valid-date-to" class="cgps-input"></label>
+      <button id="valid-date-apply" type="button" class="cgps-btn cgps-btn-primary">Aplicar rango</button>
+      <button id="valid-date-clear" type="button" class="cgps-btn cgps-btn-outline">Limpiar fecha</button>
+      <span id="valid-date-status" class="valid-date-status" aria-live="polite"></span>
+    </div>
+
     <div id="sec-certi-combined-box" class="certi-two-cols-grid" style="margin-top: 12px; display: none;">
       <div class="cgps-card" style="margin: 0;">
         <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px; color: #0f172a;">SELECCIÓN MASIVA DE ACTIVOS</div>
@@ -1269,6 +1282,13 @@
     
     .cgps-kpi-title { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cgps-kpi-value { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1; letter-spacing: -0.5px; }
+    .valid-date-filter { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; border-color: #cbd5e1; }
+    .valid-date-filter-title { color: #334155; font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; margin-right: 3px; }
+    #valid-date-field { min-width: 190px; height: 36px; font-weight: 600; color: #075985; background: #f0f9ff; border-color: #bae6fd; }
+    .valid-date-input { display: inline-flex; align-items: center; gap: 7px; color: #64748b; font-size: 11px; font-weight: 700; }
+    .valid-date-input .cgps-input { height: 36px; min-width: 145px; }
+    #valid-date-apply, #valid-date-clear { min-height: 36px; padding: 8px 13px; }
+    .valid-date-status { color: #0369a1; font-size: 11px; font-weight: 600; }
 
     #sec-controls-container > div:first-child { flex-wrap: wrap !important; align-items: stretch !important; }
     #sec-controls-container > div:first-child > div:not([style*="width: 2px"]) { flex: 1 1 260px !important; min-width: min(100%, 260px) !important; }
@@ -1294,6 +1314,9 @@
       .cgps-kpi-title { white-space: normal; min-height: 2.4em; line-height: 1.2; }
       #sec-controls-container { padding: 12px !important; }
       #sec-pair-edit > div:nth-child(2) > div { min-width: 100% !important; }
+      .valid-date-filter > * { flex: 1 1 100%; }
+      #valid-date-field, .valid-date-input .cgps-input { width: 100%; }
+      #valid-date-apply, #valid-date-clear { flex: 1 1 calc(50% - 6px); }
       .cgps-table th, .cgps-table td { padding: 8px !important; }
       .cgps-table-scroll { max-height: 65vh; }
     }
@@ -1459,6 +1482,7 @@ var addInConstructor = function (geotabApi, state, callback) {
   var activeAssignmentFilter = 'all';
 
   var activeDateRange = {}; // por módulo: { valid: r, certi: r, master: r }
+  var activeValidDateRange = null;
   var databaseName = "divemotor";
 
   var currentSelectedReportObj = null;
@@ -1508,6 +1532,27 @@ var addInConstructor = function (geotabApi, state, callback) {
     var d = new Date(iso);
     if (isNaN(d.getTime()) || d.getFullYear() > 2040) return '';
     return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getFullYear());
+  }
+
+  function parseCalendarDate(value) {
+    if (!value) return null;
+    if (value instanceof Date) {
+      if (isNaN(value.getTime())) return null;
+      return new Date(value.getFullYear(), value.getMonth(), value.getDate());
+    }
+    var text = String(value).trim();
+    if (!text || text === '-') return null;
+    var match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (match) return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    match = text.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+    if (match) return new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+    match = text.match(/^\/Date\((-?\d+)\)\/$/);
+    if (match) {
+      var geotabDate = new Date(Number(match[1]));
+      return isNaN(geotabDate.getTime()) ? null : new Date(geotabDate.getFullYear(), geotabDate.getMonth(), geotabDate.getDate());
+    }
+    var parsed = new Date(text);
+    return isNaN(parsed.getTime()) ? null : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
   }
 
   function fmtDateTime(iso) {
@@ -1866,6 +1911,7 @@ var addInConstructor = function (geotabApi, state, callback) {
     activeVehicleTypeFilter = 'all';
     activeAssignmentFilter = 'all';
     activeGroupCountFilter = 'all';
+    activeValidDateRange = null;
     activeDateRange['master'] = null;
 
     if ($('cgps-filter')) $('cgps-filter').value = '';
@@ -1874,6 +1920,9 @@ var addInConstructor = function (geotabApi, state, callback) {
     if ($('cgps-bulk-input-std')) $('cgps-bulk-input-std').value = '';
     if ($('master-date-from')) $('master-date-from').value = '';
     if ($('master-date-to')) $('master-date-to').value = '';
+    if ($('valid-date-from')) $('valid-date-from').value = '';
+    if ($('valid-date-to')) $('valid-date-to').value = '';
+    if ($('valid-date-status')) $('valid-date-status').textContent = '';
 
     renderList();
   }
@@ -4460,6 +4509,7 @@ ENTRADAS
   function switchView(mod) {
     activeModule = mod;
     resetAllFilters();
+    if ($('sec-valid-date-filter')) $('sec-valid-date-filter').style.display = mod === 'valid' ? 'flex' : 'none';
     var kpiGridForModule = $('sec-kpi-container');
     if (kpiGridForModule) {
       kpiGridForModule.style.display = (mod === 'valid' || mod === 'certi') ? 'grid' : 'none';
@@ -4713,6 +4763,12 @@ ENTRADAS
       if (!r.activeFromRaw || r.activeFromRaw < range.start || r.activeFromRaw > range.end) {
         return false;
       }
+    }
+
+    if (activeModule === 'valid' && activeValidDateRange) {
+      var dateSource = activeValidDateRange.field === 'service' ? r.fechaActivacionServicio : r.desde;
+      var rowDate = parseCalendarDate(dateSource);
+      if (!rowDate || rowDate < activeValidDateRange.start || rowDate > activeValidDateRange.end) return false;
     }
 
     var nom = r._nom, p = r._p, v = r._v, s = r._s, pNorm = r._pNorm || p.replace(/[-\s]/g, '');
@@ -5258,40 +5314,51 @@ ENTRADAS
 
   async function exportValidToExcel() {
     try {
-      var allActiveRows = getActiveRowsForModule().filter(function(r) { return isRowMatchingFilters(r); });
-    var selectedIds = Object.keys(selected).filter(function (k) { return selected[k]; });
+      if (!window.XLSX || !XLSX.utils || typeof XLSX.utils.aoa_to_sheet !== 'function') {
+        throw new Error('No se cargó el componente de Excel. Recargue el módulo e intente nuevamente.');
+      }
 
-    var rowsToExport;
-    if (selectedIds.length > 0) {
-      rowsToExport = allActiveRows.filter(function(r) { return selected[r.id]; });
+      var allActiveRows = getActiveRowsForModule();
+      var selectedIds = Object.keys(selected).filter(function (k) { return selected[k]; });
+      var hasSelection = selectedIds.length > 0;
+      var rowsToExport = hasSelection
+        ? allActiveRows.filter(function(r) { return selected[r.id]; })
+        : allActiveRows.filter(function(r) { return isRowMatchingFilters(r); });
+
       if (rowsToExport.length === 0) {
-        setMsg('No hay filas seleccionadas para exportar.', true);
+        setMsg(hasSelection ? 'No se encontraron activos seleccionados para exportar.' : 'No hay datos que coincidan con los filtros para exportar.', true);
         return;
       }
-    } else {
-      rowsToExport = allActiveRows;
-    }
 
-    if (rowsToExport.length === 0) {
-      setMsg('No hay datos en la tabla de validación de GPS para exportar.', true);
-      return;
-    }
+      var headers = ["NOMBRE DEL ACTIVO", "PLACA", "ACTIVADO DESDE", "VIN", "PARÁMETROS (5)", "GRUPOS", "ESTADO/PROV.", "RUC", "RAZÓN SOCIAL", "ANUALIDAD", "TIPO VEHÍCULO", "MARCA", "MODELO", "AÑO", "FECHA ACTIVACIÓN DEL SERVICIO"];
+      var data = rowsToExport.map(function(r) {
+        return [r.nombreActivo, r.placa, r.desde || '', r.vin, r.paramCount + '/5', r.grupos || '', r.estadoProvincia || '', r.ruc || '', r.razon || '', r.anualidad || '', r.tipoVehiculo || '', r.marca || '', r.modelo || '', r.anio || '', r.fechaActivacionServicio || ''];
+      });
 
-    var headers = ["NOMBRE DEL ACTIVO", "PLACA", "ACTIVADO DESDE", "VIN", "PARÁMETROS (5)", "GRUPOS", "ESTADO/PROV.", "RUC", "RAZÓN SOCIAL", "ANUALIDAD", "TIPO VEHÍCULO", "MARCA", "MODELO", "AÑO", "FECHA ACTIVACIÓN DEL SERVICIO"];
-    var data = rowsToExport.map(function(r) {
-      return [r.nombreActivo, r.placa, r.desde || '', r.vin, r.paramCount + '/5', r.grupos || '', r.estadoProvincia || '', r.ruc || '', r.razon || '', r.anualidad || '', r.tipoVehiculo || '', r.marca || '', r.modelo || '', r.anio || '', r.fechaActivacionServicio || ''];
-    });
+      var wb = XLSX.utils.book_new();
+      var ws = XLSX.utils.aoa_to_sheet([headers].concat(data));
+      ws['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 16 }, { wch: 22 }, { wch: 14 }, { wch: 30 }, { wch: 14 }, { wch: 14 }, { wch: 25 }, { wch: 18 }, { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 8 }, { wch: 35 }];
+      XLSX.utils.book_append_sheet(wb, ws, "Validacion GPS");
 
-    var sheetData = [headers].concat(data);
-    var wb = XLSX.utils.book_new();
-    var ws = XLSX.utils.aoa_to_sheet(sheetData);
-    ws['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 16 }, { wch: 22 }, { wch: 14 }, { wch: 30 }, { wch: 14 }, { wch: 14 }, { wch: 25 }, { wch: 18 }, { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 8 }, { wch: 35 }];
+      var fileName = 'Validacion_GPS_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+      try {
+        XLSX.writeFile(wb, fileName, { bookType: 'xlsx' });
+      } catch (writeError) {
+        // Fallback de descarga para navegadores/iframes donde writeFile no puede iniciar la descarga.
+        var xlsxBytes = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        var xlsxBlob = new Blob([xlsxBytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        var downloadUrl = URL.createObjectURL(xlsxBlob);
+        var downloadLink = document.createElement('a');
+        downloadLink.href = downloadUrl;
+        downloadLink.download = fileName;
+        downloadLink.style.display = 'none';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        setTimeout(function() { URL.revokeObjectURL(downloadUrl); }, 1000);
+      }
 
-    var fileName = 'Validacion_GPS_' + fmtDate(new Date().toISOString()).replace(/\\//g, '-') + '.xlsx';
-    XLSX.utils.book_append_sheet(wb, ws, "Validacion GPS");
-    XLSX.writeFile(wb, fileName);
-
-    setMsg('📊 Tabla de validación GPS exportada a Excel (' + data.length + ' filas). Seleccionadas: ' + (selectedIds.length > 0 ? selectedIds.length : 'todas'));
+      setMsg('📊 Excel exportado: ' + rowsToExport.length + (hasSelection ? ' registro(s) seleccionado(s).' : ' registro(s) filtrado(s).'));
     } catch (e) {
       console.error('Error exportando Valid Excel:', e);
       setMsg('❌ Error exportando a Excel: ' + (e.message || String(e)), true);
@@ -5672,6 +5739,43 @@ ENTRADAS
     });
   }
 
+  if ($('valid-date-apply')) {
+    $('valid-date-apply').addEventListener('click', function() {
+      var fromVal = $('valid-date-from').value;
+      var toVal = $('valid-date-to').value;
+      var start = parseCalendarDate(fromVal);
+      var end = parseCalendarDate(toVal);
+      if (!start || !end) {
+        setMsg('Seleccione las fechas de inicio y fin para aplicar el filtro.', true);
+        $('valid-date-status').textContent = 'Indique ambas fechas.';
+        return;
+      }
+      if (start > end) {
+        setMsg('La fecha de inicio no puede ser posterior a la fecha de fin.', true);
+        $('valid-date-status').textContent = 'Revise el orden de las fechas.';
+        return;
+      }
+      end.setHours(23, 59, 59, 999);
+      activeValidDateRange = { field: $('valid-date-field').value, start: start, end: end };
+      renderList();
+      var visibleCount = getActiveRowsForModule().filter(function(r) { return isRowMatchingFilters(r); }).length;
+      var dateFieldLabel = activeValidDateRange.field === 'service' ? 'Fecha Activ. Servicio' : 'Instalado desde';
+      $('valid-date-status').textContent = dateFieldLabel + ': ' + fromVal + ' – ' + toVal + ' · ' + visibleCount + ' registros';
+      setMsg('Filtro de fecha aplicado a ' + dateFieldLabel + '. Se muestran ' + visibleCount + ' registros.');
+    });
+  }
+
+  if ($('valid-date-clear')) {
+    $('valid-date-clear').addEventListener('click', function() {
+      $('valid-date-from').value = '';
+      $('valid-date-to').value = '';
+      activeValidDateRange = null;
+      $('valid-date-status').textContent = '';
+      renderList();
+      setMsg('Filtro de fecha quitado.');
+    });
+  }
+
   if ($('master-btn-reset-dates')) {
     $('master-btn-reset-dates').addEventListener('click', function() {
       $('master-date-from').value = '';
@@ -5964,7 +6068,11 @@ ENTRADAS
       activeVehicleTypeFilter = 'all';
       activeAssignmentFilter = 'all';
       activeGroupCountFilter = 'all';
+      activeValidDateRange = null;
       activeDateRange[activeModule] = null;
+      if ($('valid-date-from')) $('valid-date-from').value = '';
+      if ($('valid-date-to')) $('valid-date-to').value = '';
+      if ($('valid-date-status')) $('valid-date-status').textContent = '';
       renderList();
       setMsg('Filtros restablecidos. La selección actual se conserva.');
     });
