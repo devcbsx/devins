@@ -909,7 +909,6 @@
                     <textarea id="cgps-bulk-input-std" class="cgps-textarea" placeholder="Pegue la lista de nombres de activos, placas, VINs o series..." rows="2" style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;"></textarea>
                     <div style="display: flex; flex-direction: column; gap: 6px;">
                       <button id="cgps-btn-bulk-std" type="button" class="cgps-btn cgps-btn-secondary" style="height: 34px;">Filtrar Masivo</button>
-                      <button id="cgps-btn-bulk-clear-std" type="button" class="cgps-btn cgps-btn-outline" title="Vacía esta lista y quita el filtro masivo" style="height: 34px;">Quitar filtro</button>
                     </div>
                   </div>
                 </div>
@@ -991,28 +990,28 @@
 
           </div>
         <!-- SECCIÓN: EDICIÓN MASIVA POR LISTA 2 COLUMNAS -->
-        <div id="sec-pair-edit" class="cgps-card" style="margin-top: 12px; padding: 12px 16px; background: #f8fafc; border: 1px solid #bae6fd;">
-          <div style="font-size: 12px; font-weight: 700; color: #0369a1; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+        <div id="sec-pair-edit" class="cgps-card" style="margin-top: 8px; padding: 8px 12px; background: #f8fafc; border: 1px solid #bae6fd;">
+          <div style="font-size: 11px; font-weight: 700; color: #0369a1; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px;">
             ✏️ Edición Masiva por Lista (2 columnas: buscar → reemplazar)
           </div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start;">
-            <div style="flex: 2; min-width: 320px;">
-              <div style="font-size: 11px; color: #475569; margin-bottom: 4px;">Pegue la lista: columna 1 = valor a buscar, columna 2 = valor a reemplazar (separados por tab, coma o espacio)</div>
-              <textarea id="pair-edit-input" class="cgps-textarea" rows="5" placeholder="3AKJG3DV1TDWK2697	THA-924&#10;3AKJHPDV0VSWZ1271	CHK-718" style="width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 11px;"></textarea>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start;">
+            <div style="flex: 2; min-width: 300px;">
+              <div style="font-size: 10px; color: #475569; margin-bottom: 3px;">Columna 1 = buscar; columna 2 = reemplazar (separadas por tab, coma o espacio)</div>
+              <textarea id="pair-edit-input" class="cgps-textarea" rows="2" placeholder="VIN anterior → VIN nuevo" style="width: 100%; min-height: 58px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 7px 9px;"></textarea>
             </div>
-            <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px;">
-              <div>
-                <label style="font-size: 11px; font-weight: 700; color: #0f172a; display: block; margin-bottom: 3px;">Buscar por:</label>
-                <select id="pair-edit-search-field" class="cgps-input" style="width: 100%; height: 34px; font-size: 11px;">
+            <div style="flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 5px;">
+              <div class="pair-edit-field-row">
+                <label style="font-size: 10px; font-weight: 700; color: #0f172a;">Buscar por</label>
+                <select id="pair-edit-search-field" class="cgps-input" style="flex: 1; min-width: 0; height: 30px; font-size: 11px;">
                   <option value="vin">VIN</option>
                   <option value="placa">Placa</option>
                   <option value="serialNumber"># Serie GPS</option>
                   <option value="nombreActivo">Nombre del Activo</option>
                 </select>
               </div>
-              <div>
-                <label style="font-size: 11px; font-weight: 700; color: #0f172a; display: block; margin-bottom: 3px;">Reemplazar en:</label>
-                <select id="pair-edit-target-field" class="cgps-input" style="width: 100%; height: 34px; font-size: 11px;">
+              <div class="pair-edit-field-row">
+                <label style="font-size: 10px; font-weight: 700; color: #0f172a;">Reemplazar en</label>
+                <select id="pair-edit-target-field" class="cgps-input" style="flex: 1; min-width: 0; height: 30px; font-size: 11px;">
                   <option value="placa">Placa</option>
                   <option value="razon">Razón Social</option>
                   <option value="ruc">RUC</option>
@@ -1024,12 +1023,12 @@
                 </select>
               </div>
               <div style="display: flex; gap: 6px;">
-                <button id="pair-edit-preview" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px;">👁 Vista previa</button>
-                <button id="pair-edit-apply" type="button" class="cgps-btn cgps-btn-primary" style="flex: 1; height: 34px; font-size: 11px;">💾 Aplicar</button>
+                <button id="pair-edit-preview" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 30px; min-height: 30px; font-size: 10px;">👁 Vista previa</button>
+                <button id="pair-edit-apply" type="button" class="cgps-btn cgps-btn-primary" style="flex: 1; height: 30px; min-height: 30px; font-size: 10px;">💾 Aplicar</button>
               </div>
             </div>
           </div>
-          <div id="pair-edit-status" style="font-size: 11px; font-weight: 600; min-height: 18px; margin-top: 8px;"></div>
+          <div id="pair-edit-status" style="font-size: 10px; font-weight: 600; min-height: 14px; margin-top: 4px;"></div>
         </div>
 
         </div>
@@ -1274,8 +1273,10 @@
     #sec-controls-container > div:first-child { flex-wrap: wrap !important; align-items: stretch !important; }
     #sec-controls-container > div:first-child > div:not([style*="width: 2px"]) { flex: 1 1 260px !important; min-width: min(100%, 260px) !important; }
     #sec-controls-container > div:first-child > div[style*="width: 2px"] { display: none !important; }
-    #sec-pair-edit { margin-top: 16px !important; }
-    #sec-pair-edit textarea { min-height: 120px; }
+    #sec-pair-edit { margin-top: 8px !important; padding: 8px 12px !important; }
+    #sec-pair-edit textarea { min-height: 58px !important; max-height: 100px; }
+    #sec-pair-edit .pair-edit-field-row { display: flex; align-items: center; gap: 6px; }
+    #sec-pair-edit .pair-edit-field-row label { flex: 0 0 78px; margin: 0 !important; }
     #sec-table-container .cgps-table-scroll { max-height: min(62vh, 720px); }
     #hdr-actions-valid { flex-wrap: wrap; }
     @media (max-width: 680px) {
@@ -5703,7 +5704,6 @@ ENTRADAS
   if ($('cgps-btn-bulk-clear')) $('cgps-btn-bulk-clear').addEventListener('click', function() { $('cgps-bulk-input').value = ''; applyBulkFilter(''); });
   
   if ($('cgps-btn-bulk-std')) $('cgps-btn-bulk-std').addEventListener('click', function() { applyBulkFilter($('cgps-bulk-input-std').value); });
-  if ($('cgps-btn-bulk-clear-std')) $('cgps-btn-bulk-clear-std').addEventListener('click', function() { $('cgps-bulk-input-std').value = ''; applyBulkFilter(''); });
   if ($('pair-edit-preview')) $('pair-edit-preview').addEventListener('click', pairEditPreview);
   if ($('pair-edit-apply')) $('pair-edit-apply').addEventListener('click', pairEditApply);
 
@@ -5974,8 +5974,10 @@ ENTRADAS
     $('cgps-btn-clear-texts').addEventListener('click', function() {
       if ($('cgps-mass-value-input')) $('cgps-mass-value-input').value = '';
       if ($('pair-edit-input')) $('pair-edit-input').value = '';
+      if ($('cgps-bulk-input-std')) $('cgps-bulk-input-std').value = '';
+      applyBulkFilter('');
       updateMassInputPlaceholder();
-      setMsg('Campos de edición masiva limpiados.');
+      setMsg('Textos de edición y búsqueda masiva limpiados.');
     });
   }
 
