@@ -398,15 +398,26 @@
         <button id="master-btn-excel" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">📊 Exportar XLSX</button>
       </div>
 
-      <div id="hdr-actions-valid" style="display: none; gap: 8px;">
-        <button id="testn-btn-refresh-mod" type="button" class="cgps-btn cgps-btn-white" style="font-weight: 700; font-size: 12px;">🔄 Sincronizar</button>
-        <button id="cgps-sel-vis" type="button" class="cgps-btn cgps-btn-select" title="Selecciona los registros que coinciden con los filtros activos">Seleccionar visibles</button>
-        <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-deselect" title="Quita la selección de activos">Quitar selección</button>
-        <button id="valid-btn-excel" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">📊 Exportar XLSX</button>
-        <button id="cgps-btn-clear-texts" type="button" class="cgps-btn cgps-btn-clear-texts" title="Limpia los campos de edición masiva">Limpiar textos</button>
-        <button id="cgps-btn-clear-all" type="button" class="cgps-btn cgps-btn-clear-filters" title="Restablece los filtros de la tabla">Limpiar filtros</button>
-        <button id="cgps-btn-inject-params" type="button" class="cgps-btn cgps-btn-apply" style="font-weight: 800; font-size: 13px; padding: 10px 18px; border-radius: 8px; height: 42px;">Aplicar 5 parámetros</button>
-      </div>
+      <div id="hdr-actions-valid" style="display: none; gap: 8px; flex-wrap: wrap;">
+              <div class="cgps-hdr-group" role="group" aria-label="Selección de activos">
+                <span class="cgps-hdr-group-label">Selección</span>
+                <button id="cgps-sel-vis" type="button" class="cgps-btn cgps-btn-select" title="Selecciona los registros que coinciden con los filtros activos">Seleccionar visibles</button>
+                <button id="cgps-sel-none" type="button" class="cgps-btn cgps-btn-deselect" title="Quita la selección de activos">Quitar selección</button>
+              </div>
+              <div class="cgps-hdr-group" role="group" aria-label="Filtros y limpieza">
+                <span class="cgps-hdr-group-label">Filtros / Limpieza</span>
+                <button id="cgps-btn-clear-texts" type="button" class="cgps-btn cgps-btn-clear-texts" title="Limpia los campos de edición masiva">Limpiar textos</button>
+                <button id="cgps-btn-clear-all" type="button" class="cgps-btn cgps-btn-clear-filters" title="Restablece los filtros de la tabla">Limpiar filtros</button>
+              </div>
+              <div class="cgps-hdr-group" role="group" aria-label="Sincronizar y exportar">
+                <span class="cgps-hdr-group-label">Sincronizar / Exportar</span>
+                <button id="testn-btn-refresh-mod" type="button" class="cgps-btn cgps-btn-white" style="font-weight: 700; font-size: 12px;">🔄 Sincronizar</button>
+                <button id="valid-btn-excel" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">📊 Exportar XLSX</button>
+              </div>
+              <div class="cgps-hdr-group cgps-hdr-group--critical" role="group" aria-label="Acción crítica">
+                <button id="cgps-btn-inject-params" type="button" class="cgps-btn cgps-btn-apply" style="font-weight: 800; font-size: 13px; padding: 10px 18px; border-radius: 8px; height: 42px;">⚡ Aplicar 5 parámetros</button>
+              </div>
+            </div>
 
       <div id="hdr-actions-reports" style="display: none; gap: 8px;">
         <button id="reports-btn-open-create-modal" type="button" class="cgps-btn cgps-btn-white" style="font-weight:700;">➕ Copiar Reporte de Cliente</button>
@@ -798,7 +809,11 @@
     </div>
 
     <!-- DASHBOARD KPI FLEET -->
-    <div id="sec-kpi-container" class="cgps-kpi-grid" style="margin-top: 12px;">
+        <div id="cgps-kpi-toolbar" class="cgps-kpi-toolbar">
+          <span class="cgps-kpi-toolbar-label">Tarjetas KPI</span>
+          <button id="cgps-kpi-toggle" type="button" class="cgps-btn cgps-btn-outline" aria-pressed="false" title="Compactar o expandir las tarjetas KPI">⊟ Compactar</button>
+        </div>
+        <div id="sec-kpi-container" class="cgps-kpi-grid" style="margin-top: 8px;">
       <div class="cgps-card kpi-btn-card" id="kpi-card-sn-vin" title="Filtrar con serial y VIN">
         <div class="cgps-kpi-title">CON SERIAL + VIN</div>
         <div class="cgps-kpi-value" id="kpi-sn-vin" style="color: #0284c7;">0</div>
@@ -910,143 +925,148 @@
     </div>
 
     <!-- CONTROLES UNIFICADOS BARRA TECH (DISEÑO DE 4 SECCIONES EN FILA) -->
-        <div id="sec-controls-container" class="cgps-card" style="margin-top: 12px; padding: 12px 16px; background: #ffffff;">
-          <div style="display: flex; align-items: stretch; gap: 12px; width: 100%;">
+        <div id="sec-controls-container" class="cgps-card cgps-controls-panel" style="margin-top: 12px; padding: 12px 16px; background: #ffffff;">
+                  <div class="cgps-controls-grid">
 
-            <!-- SECCIÓN 0: BÚSQUEDA MASIVA -->
-            <div id="sec-bulk-container" style="display: flex; flex-direction: column; gap: 8px; flex: 1.2; min-width: 300px;">
-              <div style="display: flex; gap: 14px; align-items: stretch;">
-                <div style="flex: 1; min-width: 0;">
-                  <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Búsqueda masiva de activos</div>
-                  <div style="display: flex; gap: 8px; align-items: flex-start;">
-                    <textarea id="cgps-bulk-input-std" class="cgps-textarea" placeholder="Pegue la lista de nombres de activos, placas, VINs o series..." rows="2" style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;"></textarea>
-                    <div style="display: flex; flex-direction: column; gap: 6px;">
-                      <button id="cgps-btn-bulk-std" type="button" class="cgps-btn cgps-btn-secondary" style="height: 34px;">Filtrar Masivo</button>
+                    <!-- SECCIÓN 0: BÚSQUEDA MASIVA -->
+                    <section id="sec-bulk-container" class="cgps-control" aria-labelledby="ctrl-bulk-title">
+                      <div class="cgps-control-title" id="ctrl-bulk-title">Búsqueda masiva de activos</div>
+                      <div class="cgps-control-hint">Pega nombres, placas, VINs o series para filtrar la tabla.</div>
+                      <div class="cgps-control-row">
+                        <textarea id="cgps-bulk-input-std" class="cgps-textarea" rows="2" placeholder="Pegue la lista de activos, placas, VINs o series..." style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;"></textarea>
+                        <button id="cgps-btn-bulk-std" type="button" class="cgps-btn cgps-btn-secondary" style="height: 34px;">Filtrar Masivo</button>
+                      </div>
+                    </section>
+
+                    <!-- SECCIÓN 1: BUSCAR VARIABLES -->
+                    <section class="cgps-control" aria-labelledby="ctrl-search-title">
+                      <div class="cgps-control-title" id="ctrl-search-title">Buscar Variables</div>
+                      <div class="cgps-control-hint">Primero elige el campo; después escribe el valor.</div>
+                      <select id="cgps-filter-field" class="cgps-input" style="width: 100%; font-weight: 600; color: #0284c7; background-color: #f0f9ff; border-color: #bae6fd; height: 34px;">
+                        <option value="all">[ Todos los campos ]</option>
+                        <option value="nombreActivo">Nombre del Activo</option>
+                        <option value="placa">Placa</option>
+                        <option value="vin">VIN</option>
+                        <option value="serialNumber"># Serie GPS</option>
+                        <option value="razon">Razón Social</option>
+                        <option value="ruc">RUC</option>
+                        <option value="estadoProvincia">Estado / Provincia</option>
+                        <option value="anualidad">Anualidad</option>
+                        <option value="tipoVehiculo">Tipo Vehículo</option>
+                        <option value="marca" class="opt-valid-only">Marca</option>
+                        <option value="modelo" class="opt-valid-only">Modelo</option>
+                        <option value="anio" class="opt-valid-only">Año</option>
+                        <option value="fechaActivacionServicio" class="opt-valid-only">Fecha Activ. Servicio</option>
+                        <option value="grupos">Grupos</option>
+                      </select>
+                      <input type="text" id="cgps-filter" class="cgps-input" placeholder="🔍 Buscar activo..." style="width: 100%; height: 34px;">
+                    </section>
+
+                    <!-- SECCIÓN 2: MODIFICAR VARIABLES -->
+                    <section class="cgps-control" aria-labelledby="ctrl-mass-title">
+                      <div class="cgps-control-title" id="ctrl-mass-title">Modificar Variables</div>
+                      <div class="cgps-control-hint">Se aplica únicamente a las unidades seleccionadas.</div>
+                      <select id="cgps-mass-field-select" class="cgps-input" style="width: 100%; font-weight: 600; color: #0f172a; height: 34px;">
+                        <option value="razon">Razón Social</option>
+                        <option value="ruc">RUC</option>
+                        <option value="nombreActivo" class="opt-valid-only">Nombre del Activo</option>
+                        <option value="placa" class="opt-valid-only">Placa</option>
+                        <option value="estadoProvincia" class="opt-valid-only">Estado / Provincia</option>
+                        <option value="anualidad" class="opt-valid-only">Anualidad</option>
+                        <option value="tipoVehiculo" class="opt-valid-only">Tipo Vehículo</option>
+                        <option value="marca" class="opt-valid-only">Marca</option>
+                        <option value="modelo" class="opt-valid-only">Modelo</option>
+                        <option value="anio" class="opt-valid-only">Año</option>
+                        <option value="fechaActivacionServicio" class="opt-valid-only">Fecha Activ. Servicio</option>
+                      </select>
+                      <div class="cgps-control-row">
+                        <input type="text" id="cgps-mass-value-input" class="cgps-input" placeholder="Razón Social..." style="flex: 1 1 auto; min-width: 0; height: 34px;">
+                        <button id="cgps-btn-apply-mass-unified" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 34px; padding: 6px 16px; white-space: nowrap; border-radius: 6px;" disabled>Guardar</button>
+                      </div>
+                      <div id="cgps-mass-selection-info" class="cgps-control-hint">Sin unidades seleccionadas</div>
+                    </section>
+
+                    <!-- SECCIÓN 3: GESTIÓN MASIVA DE GRUPOS -->
+                    <section class="cgps-control" aria-labelledby="ctrl-groups-title">
+                      <div class="cgps-control-title" id="ctrl-groups-title">Gestión Masiva de Grupos</div>
+                      <div class="cgps-control-hint">Filtra el desplegable y añade o quita el grupo a la selección actual.</div>
+                      <input type="text" id="cgps-group-search" class="cgps-input" placeholder="🔍 Buscar grupo..." style="width: 100%; min-width: 0; height: 34px; font-size: 11px;">
+                      <select id="cgps-group-select" class="cgps-input" style="width: 100%; min-width: 0; height: 34px; font-size: 11px;">
+                        <option value="">-- Seleccionar grupo --</option>
+                      </select>
+                      <div class="cgps-control-row">
+                        <button id="cgps-btn-add-group" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px; white-space: nowrap; border-radius: 6px;" disabled>+ Añadir</button>
+                        <button id="cgps-btn-remove-group" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px; white-space: nowrap; border-radius: 6px;" disabled>- Quitar</button>
+                      </div>
+                      <div id="cgps-group-status" style="font-size: 11px; font-weight: 600; min-height: 16px;"></div>
+                    </section>
+
+                  </div>
+
+                  <!-- SECCIÓN: EDICIÓN MASIVA POR LISTA (plegable) -->
+                  <div id="sec-pair-edit" class="cgps-card cgps-pair-edit" style="margin-top: 8px; padding: 8px 12px; background: #f8fafc; border: 1px solid #bae6fd;">
+                    <div class="cgps-pair-head">
+                      <div class="cgps-pair-heading">
+                        <div class="cgps-pair-title">✏️ Edición Masiva por Lista</div>
+                        <div id="pair-edit-count" class="cgps-pair-count">0 filas detectadas</div>
+                      </div>
+                      <button id="pair-edit-toggle" type="button" class="cgps-btn cgps-btn-outline cgps-pair-toggle" aria-expanded="true" aria-controls="pair-edit-body">▾ Colapsar</button>
+                    </div>
+                    <div id="pair-edit-body" class="cgps-pair-body">
+                      <div class="cgps-pair-grid">
+                        <div class="cgps-pair-col">
+                          <div class="cgps-pair-hint">Columna 1 = buscar; columna 2 = reemplazar (separadas por tab, coma o espacio).</div>
+                          <textarea id="pair-edit-input" class="cgps-textarea" rows="2" placeholder="VIN anterior → VIN nuevo" style="width: 100%; min-height: 58px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 7px 9px;"></textarea>
+                        </div>
+                        <div class="cgps-pair-col">
+                          <div class="pair-edit-field-row">
+                            <label style="font-size: 10px; font-weight: 700; color: #0f172a;">Buscar por</label>
+                            <select id="pair-edit-search-field" class="cgps-input" style="flex: 1; min-width: 0; height: 30px; font-size: 11px;">
+                              <option value="vin">VIN</option>
+                              <option value="placa">Placa</option>
+                              <option value="serialNumber"># Serie GPS</option>
+                              <option value="nombreActivo">Nombre del Activo</option>
+                            </select>
+                          </div>
+                          <div class="pair-edit-field-row">
+                            <label style="font-size: 10px; font-weight: 700; color: #0f172a;">Reemplazar en</label>
+                            <select id="pair-edit-target-field" class="cgps-input" style="flex: 1; min-width: 0; height: 30px; font-size: 11px;">
+                              <option value="placa">Placa</option>
+                              <option value="razon">Razón Social</option>
+                              <option value="ruc">RUC</option>
+                              <option value="estadoProvincia">Estado / Provincia</option>
+                              <option value="anualidad">Anualidad</option>
+                              <option value="tipoVehiculo">Tipo Vehículo</option>
+                              <option value="fechaActivacionServicio">Fecha Activ. Servicio</option>
+                              <option value="nombreActivo">Nombre del Activo</option>
+                            </select>
+                          </div>
+                          <div class="cgps-pair-actions">
+                            <button id="pair-edit-preview" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 30px; min-height: 30px; font-size: 10px;">👁 Vista previa</button>
+                            <button id="pair-edit-apply" type="button" class="cgps-btn cgps-btn-primary" style="flex: 1; height: 30px; min-height: 30px; font-size: 10px;" disabled>💾 Aplicar</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="pair-edit-status" style="font-size: 10px; font-weight: 600; min-height: 14px; margin-top: 4px;"></div>
                     </div>
                   </div>
                 </div>
-                <div style="width: 2px; background: #0f172a; margin: 0 4px; align-self: stretch; min-height: 60px; opacity: 0.9;"></div>
-              </div>
-            </div>
-
-            <!-- SECCIÓN 1: BUSCAR VARIABLES -->
-            <div style="display: flex; flex-direction: column; gap: 8px; flex: 0.8; min-width: 260px;">
-              <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Buscar Variables</div>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <select id="cgps-filter-field" class="cgps-input" style="width: 140px; font-weight: 600; color: #0284c7; background-color: #f0f9ff; border-color: #bae6fd; height: 34px;">
-                  <option value="all">[ Todos los campos ]</option>
-                  <option value="nombreActivo">Nombre del Activo</option>
-                  <option value="placa">Placa</option>
-                  <option value="vin">VIN</option>
-                  <option value="serialNumber"># Serie GPS</option>
-                  <option value="razon">Razón Social</option>
-                  <option value="ruc">RUC</option>
-                  <option value="estadoProvincia">Estado / Provincia</option>
-                  <option value="anualidad">Anualidad</option>
-                  <option value="tipoVehiculo">Tipo Vehículo</option>
-                  <option value="marca" class="opt-valid-only">Marca</option>
-                  <option value="modelo" class="opt-valid-only">Modelo</option>
-                  <option value="anio" class="opt-valid-only">Año</option>
-                  <option value="fechaActivacionServicio" class="opt-valid-only">Fecha Activ. Servicio</option>
-                  <option value="grupos">Grupos</option>
-                </select>
-                <input type="text" id="cgps-filter" class="cgps-input" placeholder="🔍 Buscar activo..." style="flex: 1; height: 34px;">
-              
-              </div>
-            </div>
-
-            <!-- SEPARADOR VERTICAL 1 -->
-            <div style="width: 2px; background: #0f172a; margin: 0 6px; align-self: stretch; min-height: 60px; opacity: 0.9;"></div>
-
-            <!-- SECCIÓN 2: MODIFICAR VARIABLES -->
-            <div style="display: flex; flex-direction: column; gap: 8px; flex: 1.0; min-width: 280px;">
-              <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Modificar Variables</div>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <select id="cgps-mass-field-select" class="cgps-input" style="flex: 1; font-weight: 600; color: #0f172a; height: 34px;">
-                  <option value="razon">Razón Social</option>
-                  <option value="ruc">RUC</option>
-                  <option value="nombreActivo" class="opt-valid-only">Nombre del Activo</option>
-                  <option value="placa" class="opt-valid-only">Placa</option>
-                  <option value="estadoProvincia" class="opt-valid-only">Estado / Provincia</option>
-                  <option value="anualidad" class="opt-valid-only">Anualidad</option>
-                  <option value="tipoVehiculo" class="opt-valid-only">Tipo Vehículo</option>
-                  <option value="marca" class="opt-valid-only">Marca</option>
-                  <option value="modelo" class="opt-valid-only">Modelo</option>
-                  <option value="anio" class="opt-valid-only">Año</option>
-                  <option value="fechaActivacionServicio" class="opt-valid-only">Fecha Activ. Servicio</option>
-                </select>
-              </div>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <input type="text" id="cgps-mass-value-input" class="cgps-input" placeholder="Razón Social..." style="flex: 1; height: 34px;">
-                <button id="cgps-btn-apply-mass-unified" type="button" class="cgps-btn cgps-btn-primary" style="font-weight: 700; height: 34px; padding: 6px 16px; white-space: nowrap; border-radius: 6px;">Guardar</button>
-              </div>
-            </div>
-
-            <!-- SEPARADOR VERTICAL 2 -->
-            <div style="width: 2px; background: #0f172a; margin: 0 6px; align-self: stretch; min-height: 60px; opacity: 0.9;"></div>
-
-            <!-- SECCIÓN 3: GESTIÓN MASIVA DE GRUPOS -->
-            <div style="display: flex; flex-direction: column; gap: 8px; flex: 0.8; min-width: 240px;">
-              <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.2px;">Gestión Masiva de Grupos</div>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <input type="text" id="cgps-group-search" class="cgps-input" placeholder="🔍 Buscar grupo..." style="flex: 1; min-width: 0; height: 34px; font-size: 11px;">
-                <select id="cgps-group-select" class="cgps-input" style="flex: 1; min-width: 0; height: 34px; font-size: 11px;">
-                  <option value="">-- Seleccionar grupo --</option>
-                </select>
-              </div>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <button id="cgps-btn-add-group" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px; white-space: nowrap; border-radius: 6px;">+ Añadir</button>
-                <button id="cgps-btn-remove-group" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 34px; font-size: 11px; white-space: nowrap; border-radius: 6px;">- Quitar</button>
-              </div>
-              <div id="cgps-group-status" style="font-size: 11px; font-weight: 600; min-height: 16px;"></div>
-            </div>
-
-          </div>
-        <!-- SECCIÓN: EDICIÓN MASIVA POR LISTA 2 COLUMNAS -->
-        <div id="sec-pair-edit" class="cgps-card" style="margin-top: 8px; padding: 8px 12px; background: #f8fafc; border: 1px solid #bae6fd;">
-          <div style="font-size: 11px; font-weight: 700; color: #0369a1; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px;">
-            ✏️ Edición Masiva por Lista (2 columnas: buscar → reemplazar)
-          </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start;">
-            <div style="flex: 2; min-width: 300px;">
-              <div style="font-size: 10px; color: #475569; margin-bottom: 3px;">Columna 1 = buscar; columna 2 = reemplazar (separadas por tab, coma o espacio)</div>
-              <textarea id="pair-edit-input" class="cgps-textarea" rows="2" placeholder="VIN anterior → VIN nuevo" style="width: 100%; min-height: 58px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 7px 9px;"></textarea>
-            </div>
-            <div style="flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 5px;">
-              <div class="pair-edit-field-row">
-                <label style="font-size: 10px; font-weight: 700; color: #0f172a;">Buscar por</label>
-                <select id="pair-edit-search-field" class="cgps-input" style="flex: 1; min-width: 0; height: 30px; font-size: 11px;">
-                  <option value="vin">VIN</option>
-                  <option value="placa">Placa</option>
-                  <option value="serialNumber"># Serie GPS</option>
-                  <option value="nombreActivo">Nombre del Activo</option>
-                </select>
-              </div>
-              <div class="pair-edit-field-row">
-                <label style="font-size: 10px; font-weight: 700; color: #0f172a;">Reemplazar en</label>
-                <select id="pair-edit-target-field" class="cgps-input" style="flex: 1; min-width: 0; height: 30px; font-size: 11px;">
-                  <option value="placa">Placa</option>
-                  <option value="razon">Razón Social</option>
-                  <option value="ruc">RUC</option>
-                  <option value="estadoProvincia">Estado / Provincia</option>
-                  <option value="anualidad">Anualidad</option>
-                  <option value="tipoVehiculo">Tipo Vehículo</option>
-                  <option value="fechaActivacionServicio">Fecha Activ. Servicio</option>
-                  <option value="nombreActivo">Nombre del Activo</option>
-                </select>
-              </div>
-              <div style="display: flex; gap: 6px;">
-                <button id="pair-edit-preview" type="button" class="cgps-btn cgps-btn-secondary" style="flex: 1; height: 30px; min-height: 30px; font-size: 10px;">👁 Vista previa</button>
-                <button id="pair-edit-apply" type="button" class="cgps-btn cgps-btn-primary" style="flex: 1; height: 30px; min-height: 30px; font-size: 10px;">💾 Aplicar</button>
-              </div>
-            </div>
-          </div>
-          <div id="pair-edit-status" style="font-size: 10px; font-weight: 600; min-height: 14px; margin-top: 4px;"></div>
-        </div>
-
-        </div>
 
     <div id="cgps-msg" class="cgps-msg" style="margin-bottom: 8px;"></div>
+
+    <!-- BANNER DE ERROR DEL MÓDULO VALID -->
+    <div id="cgps-error-banner" class="cgps-error-banner" role="alert" aria-live="assertive" hidden>
+      <div class="cgps-error-banner-head">
+        <span aria-hidden="true">⚠️</span>
+        <strong id="cgps-error-banner-title" class="cgps-error-banner-title">No se pudo completar la operación</strong>
+        <button id="cgps-error-expand" type="button" class="cgps-icon-btn" aria-expanded="false">Detalle</button>
+        <button id="cgps-error-copy" type="button" class="cgps-icon-btn">Copiar</button>
+        <button id="cgps-error-retry" type="button" class="cgps-icon-btn">Reintentar</button>
+        <button id="cgps-error-close" type="button" class="cgps-icon-btn" aria-label="Cerrar mensaje de error">✕</button>
+      </div>
+      <div id="cgps-error-banner-msg" class="cgps-error-banner-msg"></div>
+      <pre id="cgps-error-banner-detail" class="cgps-error-banner-detail" style="display: none;"></pre>
+    </div>
 
     <!-- TABLA PROFESIONAL TECH -->
     <div id="sec-table-container" class="cgps-table-container" style="margin-top: 0;">
@@ -1290,13 +1310,76 @@
     #valid-date-apply, #valid-date-clear { min-height: 36px; padding: 8px 13px; }
     .valid-date-status { color: #0369a1; font-size: 11px; font-weight: 600; }
 
-    #sec-controls-container > div:first-child { flex-wrap: wrap !important; align-items: stretch !important; }
-    #sec-controls-container > div:first-child > div:not([style*="width: 2px"]) { flex: 1 1 260px !important; min-width: min(100%, 260px) !important; }
-    #sec-controls-container > div:first-child > div[style*="width: 2px"] { display: none !important; }
-    #sec-pair-edit { margin-top: 8px !important; padding: 8px 12px !important; }
-    #sec-pair-edit textarea { min-height: 58px !important; max-height: 100px; }
-    #sec-pair-edit .pair-edit-field-row { display: flex; align-items: center; gap: 6px; }
-    #sec-pair-edit .pair-edit-field-row label { flex: 0 0 78px; margin: 0 !important; }
+    /* ===== Header / KPI / controles / edición por lista / errores / tabla (solo módulo valid) ===== */
+        .cgps-hdr-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 5px; border-radius: 10px; }
+        .cgps-hdr-group + .cgps-hdr-group { border-left: 1px solid #e2e8f0; margin-left: 4px; padding-left: 10px; }
+        .cgps-hdr-group--critical { border-left-color: #10b981; background: #ecfdf5; }
+        .cgps-hdr-group-label { font-size: 9px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; color: #64748b; white-space: nowrap; }
+        .cgps-hdr-group--critical .cgps-hdr-group-label { color: #047857; }
+        #hdr-actions-valid { align-items: flex-start; }
+
+        .cgps-kpi-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
+        .cgps-kpi-toolbar-label { font-size: 10px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; color: #64748b; }
+        #sec-kpi-container { position: relative; }
+        #sec-kpi-container .kpi-btn-card { position: relative; }
+        #sec-kpi-container .cgps-kpi-title { white-space: normal; overflow: visible; text-overflow: clip; min-height: 2.4em; line-height: 1.25; }
+        #sec-kpi-container .kpi-btn-card.kpi-active .cgps-kpi-title { color: #0369a1; }
+        #sec-kpi-container .kpi-btn-card.kpi-active::after {
+          content: 'ACTIVO'; position: absolute; top: 6px; right: 8px; font-size: 8px; font-weight: 800;
+          color: #0369a1; background: #e0f2fe; border-radius: 20px; padding: 1px 6px;
+        }
+        #sec-kpi-container.is-compact { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; }
+        #sec-kpi-container.is-compact .kpi-btn-card { min-height: 62px; padding: 9px 10px; gap: 4px; }
+        #sec-kpi-container.is-compact .cgps-kpi-title { font-size: 8.5px; }
+
+        .cgps-controls-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
+        .cgps-control { min-width: 0; display: flex; flex-direction: column; gap: 7px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+        .cgps-control-title { font-size: 11px; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.2px; }
+        .cgps-control-hint { font-size: 10px; color: #64748b; line-height: 1.35; margin: 0; }
+        .cgps-control-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+        .cgps-control-row > * { min-width: 0; }
+        .cgps-control .cgps-input, .cgps-control .cgps-textarea { width: 100%; min-width: 0; }
+        #cgps-filter-field, #cgps-mass-field-select, #cgps-group-select { width: 100%; }
+        #cgps-mass-selection-info { color: #475569; }
+        #cgps-btn-apply-mass-unified:disabled, #cgps-btn-add-group:disabled, #cgps-btn-remove-group:disabled { opacity: .55; cursor: not-allowed !important; }
+
+        .cgps-pair-edit { border-radius: 12px; background: #f8fafc !important; }
+        .cgps-pair-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .cgps-pair-heading { min-width: 0; }
+        .cgps-pair-title { font-size: 11px; font-weight: 700; color: #0369a1; text-transform: uppercase; letter-spacing: .3px; }
+        .cgps-pair-count { font-size: 10px; font-weight: 700; color: #475569; margin-top: 2px; }
+        .cgps-pair-toggle { min-height: 28px; height: 28px; padding: 4px 10px; font-size: 10px; }
+        .cgps-pair-body { margin-top: 6px; }
+        .cgps-pair-body[hidden] { display: none !important; }
+        .cgps-pair-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+        .cgps-pair-col { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+        .cgps-pair-hint { font-size: 10px; color: #475569; }
+        .cgps-pair-actions { display: flex; gap: 6px; }
+        #pair-edit-apply:disabled { opacity: .5; cursor: not-allowed !important; }
+        @media (max-width: 1250px) {
+          .cgps-controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .cgps-pair-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+          .cgps-controls-grid { grid-template-columns: 1fr; }
+          .cgps-pair-head { flex-wrap: wrap; }
+        }
+
+        .cgps-error-banner { width: 100%; max-width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 10px 12px; border: 1px solid #fecaca; border-left: 4px solid #ef4444; border-radius: 10px; background: #fef2f2; color: #7f1d1d; }
+        .cgps-error-banner[hidden] { display: none !important; }
+        .cgps-error-banner-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .cgps-error-banner-title { flex: 1 1 220px; font-size: 12px; font-weight: 800; }
+        .cgps-error-banner-msg { margin-top: 4px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; word-break: break-word; }
+        .cgps-error-banner-detail { margin-top: 6px; padding: 8px; background: #fff1f2; border: 1px solid #fecaca; border-radius: 8px; font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-height: 240px; overflow: auto; }
+        .cgps-icon-btn { min-width: 30px; height: 28px; padding: 0 8px; border-radius: 6px; border: 1px solid #fecaca; background: #fff; color: #991b1b; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .cgps-icon-btn:hover { background: #fee2e2; }
+
+        #sec-table-container.valid-mode .cgps-table th { white-space: nowrap !important; overflow: visible; text-overflow: clip; }
+        #sec-table-container.valid-mode .cgps-table td { white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; }
+        #sec-table-container.valid-mode .cgps-table td.cgps-cell-groups { min-width: 180px !important; max-width: 280px !important; width: 240px !important; }
+        .badge-param { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+        #sec-table-container.valid-mode .badge-param { font-size: 10px; line-height: 1.25; }
+        .badge-param b { font-weight: 800; }
     #sec-table-container .cgps-table-scroll { max-height: min(62vh, 720px); }
     #hdr-actions-valid { flex-wrap: wrap; }
     @media (max-width: 680px) {
@@ -2137,10 +2220,146 @@ var addInConstructor = function (geotabApi, state, callback) {
       return;
     }
     var m = $('cgps-msg'); 
-    if (m) { m.style.display = ''; m.textContent = t || ''; m.className = 'cgps-msg' + (err ? ' cgps-err' : ''); }
+        if (m) { m.style.display = ''; m.textContent = t || ''; m.className = 'cgps-msg' + (err ? ' cgps-err' : ''); }
+      }
+
+      var validRetryHandler = null;
+  var pairPreviewDone = false;
+
+      function hasValidSelection() {
+        return Object.keys(selected).some(function (k) { return !!selected[k]; });
+      }
+
+      function updateMassButtons() {
+        var hasSel = hasValidSelection();
+        var valueEl = $('cgps-mass-value-input');
+        var btn = $('cgps-btn-apply-mass-unified');
+        var info = $('cgps-mass-selection-info');
+        var value = valueEl ? (valueEl.value || '').trim() : '';
+        if (info) {
+          info.textContent = hasSel
+            ? Object.keys(selected).filter(function (k) { return selected[k]; }).length + ' unidad(es) seleccionada(s)'
+            : 'Sin unidades seleccionadas';
+        }
+        if (btn) btn.disabled = !hasSel || !value;
+      }
+
+      function updateGroupActionButtons() {
+        var sel = $('cgps-group-select');
+        var add = $('cgps-btn-add-group');
+        var rem = $('cgps-btn-remove-group');
+        var hasSel = hasValidSelection();
+        var hasGroup = !!(sel && sel.value);
+        if (add) add.disabled = !hasSel || !hasGroup;
+        if (rem) rem.disabled = !hasSel || !hasGroup;
+      }
+
+      function populateValidGroupSelect(preserveId) {
+        var sel = $('cgps-group-select');
+        if (!sel) return;
+        var prev = preserveId || sel.value || '';
+        sel.innerHTML = '<option value="">-- Seleccionar grupo --</option>';
+        Object.keys(groupsById).forEach(function (gid) {
+          var g = groupsById[gid];
+          if (!g || !g.id || !g.name || /^Group/.test(g.id)) return;
+          var opt = document.createElement('option');
+          opt.value = g.id;
+                opt.textContent = g.name + ' (' + gid + ')';
+                sel.appendChild(opt);
+              });
+              var opts = Array.from(sel.options);
+              sel.value = prev && opts.some(function (o) { return o.value === prev; }) ? prev : '';
+              updateGroupActionButtons();
+                      var searchInput = $('cgps-group-search');
+                      if (searchInput && searchInput.value) filterValidGroupSelect(searchInput.value);
+                    }
+
+                    function filterValidGroupSelect(query) {
+        var sel = $('cgps-group-select');
+        if (!sel) return;
+        var q = (query || '').toLowerCase().trim();
+        var prev = sel.value;
+        sel.innerHTML = '<option value="">-- Seleccionar grupo --</option>';
+        Object.keys(groupsById).forEach(function (gid) {
+          var g = groupsById[gid];
+          if (!g || !g.id || !g.name || /^Group/.test(g.id)) return;
+          if (q && !(g.name.toLowerCase().indexOf(q) >= 0 || gid.toLowerCase().indexOf(q) >= 0)) return;
+                    var opt = document.createElement('option');
+                    opt.value = g.id;
+                    opt.textContent = g.name + ' (' + gid + ')';
+                    sel.appendChild(opt);
+        });
+        var opts = Array.from(sel.options);
+        sel.value = prev && opts.some(function (o) { return o.value === prev; }) ? prev : '';
+        updateGroupActionButtons();
+      }
+
+      function applyKpiTooltips() {
+    var grid = $('sec-kpi-container');
+    if (!grid) return;
+    Array.from(grid.querySelectorAll('.kpi-btn-card')).forEach(function (card) {
+      var text = (card.textContent || '').replace(/\s+/g, ' ').trim();
+            if (text) {
+              card.setAttribute('title', text);
+              card.setAttribute('aria-label', text);
+            }
+    });
   }
 
-  function showLoading(msg, progressPercent) {
+  function refreshPairList() {
+          var results = computePairMatches();
+          var count = $('pair-edit-count');
+          var apply = $('pair-edit-apply');
+          if (count) {
+            var found = results.filter(function (r) { return !!r.row; }).length;
+            count.textContent = results.length + ' fila(s) detectada(s) · ' + found + ' encontrada(s)';
+          }
+          if (apply) apply.disabled = !pairPreviewDone || results.length === 0 || !results.some(function (r) { return !!r.row; });
+        }
+
+        function resetPairPreview() {
+          pairPreviewDone = false;
+          refreshPairList();
+        }
+
+      function showValidError(title, message, detail, opts) {
+        opts = opts || {};
+        var banner = $('cgps-error-banner');
+        if (!banner) return;
+        $('cgps-error-banner-title').textContent = title || 'No se pudo completar la operación';
+        $('cgps-error-banner-msg').textContent = message || '';
+        $('cgps-error-banner-detail').textContent = detail || '';
+        var detailEl = $('cgps-error-banner-detail');
+            var hasDetail = !!detail;
+            detailEl.style.display = hasDetail && opts.expand !== false ? 'block' : 'none';
+            $('cgps-error-expand').style.display = hasDetail ? '' : 'none';
+            $('cgps-error-expand').textContent = detailEl.style.display === 'block' ? 'Ocultar' : 'Detalle';
+            $('cgps-error-expand').setAttribute('aria-expanded', detailEl.style.display === 'block' ? 'true' : 'false');
+        validRetryHandler = typeof opts.retry === 'function' ? opts.retry : null;
+        banner.hidden = false;
+      }
+
+      function hideValidError() {
+        var banner = $('cgps-error-banner');
+        if (banner) banner.hidden = true;
+        validRetryHandler = null;
+      }
+
+      function copyValidError() {
+        var banner = $('cgps-error-banner');
+        if (!banner || banner.hidden) return;
+        var text = $('cgps-error-banner-title').textContent + '\n' + $('cgps-error-banner-msg').textContent;
+        var detail = $('cgps-error-banner-detail').textContent;
+        if (detail) text += '\n\n' + detail;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { setMsg('Mensaje técnico copiado al portapapeles.'); })
+        .catch(function () { setMsg('No se pudo copiar automáticamente; copia el mensaje de la zona seleccionada.', true); });
+        } else {
+          setMsg('No se pudo copiar automáticamente; copia el mensaje de la zona seleccionada.', true);
+        }
+      }
+
+      function showLoading(msg, progressPercent) {
     if ($('reports-loading-bar-box')) $('reports-loading-bar-box').style.display = 'block';
     if ($('reports-loading-text')) $('reports-loading-text').textContent = msg || 'Cargando datos...';
     if ($('reports-loading-progress')) $('reports-loading-progress').style.width = (progressPercent || 20) + '%';
@@ -2316,19 +2535,31 @@ var addInConstructor = function (geotabApi, state, callback) {
       }]);
     });
 
-    try {
-      await callMulti(api, calls);
-            resetAllFilters(true);
-            setMsg("✅ Se guardaron los cambios en " + selectedIds.length + " unidad(es). Recargando datos...");
-      setTimeout(function () {
-        load();
-      }, 1500);
-    } catch (err) {
-      console.error("[MASS-UPDATE] Error al guardar cambios masivos:", err, err && err.stack ? err.stack : '');
-      console.error("[MASS-UPDATE] Calls enviados:", JSON.stringify(calls));
-      setMsg("Error al guardar los cambios: " + (err.message || JSON.stringify(err)), true);
-    }
-  }
+    var saveBtn = $('cgps-btn-apply-mass-unified');
+        var originalSaveText = saveBtn ? saveBtn.textContent : 'Guardar';
+        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '⏳ Guardando...'; }
+
+        try {
+          await callMulti(api, calls);
+          resetAllFilters(true);
+          setMsg("✅ Se guardaron los cambios en " + selectedIds.length + " unidad(es). Recargando datos...");
+          setTimeout(function () {
+            load();
+          }, 1500);
+        } catch (err) {
+          console.error("[MASS-UPDATE] Error al guardar cambios masivos:", err, err && err.stack ? err.stack : '');
+          console.error("[MASS-UPDATE] Calls enviados:", JSON.stringify(calls));
+          setMsg("Error al guardar los cambios: " + (err.message || JSON.stringify(err)), true);
+          showValidError(
+            'No se pudieron guardar los cambios',
+            (err && err.message) ? err.message : String(err),
+            err && err.stack ? err.stack : String(err),
+            { retry: applyMassUpdateUnified }
+          );
+        } finally {
+          if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = originalSaveText; }
+        }
+      }
 
   // --- Gestión masiva de grupos en Validación GPS ---
 
@@ -2514,53 +2745,76 @@ var addInConstructor = function (geotabApi, state, callback) {
   }
 
   async function injectRequiredParameters() {
-    var selectedIds = Object.keys(selected).filter(function (k) { return selected[k]; });
+      var selectedIds = Object.keys(selected).filter(function (k) { return selected[k]; });
+      var injectBtn = $('cgps-btn-inject-params');
+      var originalInjectText = injectBtn ? injectBtn.textContent : '';
 
-    setMsg("Inyectando 5 parámetros a " + selectedIds.length + " unidad(es)...");
+      if (selectedIds.length === 0) {
+        setMsg("Seleccione al menos una unidad para inyectar los 5 parámetros.", true);
+        return;
+      }
 
-    var calls = [];
+      if (injectBtn) {
+        injectBtn.disabled = true;
+        injectBtn.textContent = '⏳ Inyectando...';
+      }
 
-    selectedIds.forEach(function (id) {
-      var row = all.find(function (r) { return r.id === id; });
-      if (!row || !row.rawDevice) return;
+      setMsg("Inyectando 5 parámetros a " + selectedIds.length + " unidad(es)...");
 
-      var device = row.rawDevice;
-      var currentParams = Array.isArray(device.customParameters) ? device.customParameters.slice() : [];
+      var calls = [];
+
+      selectedIds.forEach(function (id) {
+        var row = all.find(function (r) { return r.id === id; });
+        if (!row || !row.rawDevice) return;
+
+        var device = row.rawDevice;
+        var currentParams = Array.isArray(device.customParameters) ? device.customParameters.slice() : [];
       
-      REQUIRED_PARAMS.forEach(function (req) {
-        var idx = currentParams.findIndex(function (cp) { return Number(cp.offset) === req.offset; });
-        if (idx < 0) {
-          currentParams.push({
-            offset: req.offset,
-            bytes: req.bytes,
-            isEnabled: true
-          });
-        } else {
-          currentParams[idx].bytes = req.bytes;
-          currentParams[idx].isEnabled = true;
-        }
+        REQUIRED_PARAMS.forEach(function (req) {
+          var idx = currentParams.findIndex(function (cp) { return Number(cp.offset) === req.offset; });
+          if (idx < 0) {
+            currentParams.push({
+              offset: req.offset,
+              bytes: req.bytes,
+              isEnabled: true
+            });
+          } else {
+            currentParams[idx].bytes = req.bytes;
+            currentParams[idx].isEnabled = true;
+          }
+        });
+
+        device.customParameters = currentParams;
+
+        calls.push(['Set', {
+          typeName: 'Device',
+          entity: device
+        }]);
       });
 
-      device.customParameters = currentParams;
-
-      calls.push(['Set', {
-        typeName: 'Device',
-        entity: device
-      }]);
-    });
-
-    try {
-      await callMulti(api, calls);
-      resetAllFilters();
-      setMsg("✅ Se completaron los 5 parámetros en " + selectedIds.length + " unidad(es). Recargando datos...");
-      setTimeout(function () {
-        load();
-      }, 1500);
-    } catch (err) {
-      console.error("Error al inyectar parámetros:", err);
-      setMsg("Error al inyectar parámetros: " + (err.message || err), true);
+      try {
+        await callMulti(api, calls);
+        resetAllFilters(true);
+        setMsg("✅ Se completaron los 5 parámetros en " + selectedIds.length + " unidad(es). Recargando datos...");
+        setTimeout(function () {
+          load();
+        }, 1500);
+      } catch (err) {
+        console.error("Error al inyectar parámetros:", err);
+        setMsg("Error al inyectar parámetros: " + (err.message || err), true);
+        showValidError(
+          'No se pudieron inyectar los 5 parámetros',
+          (err && err.message) ? err.message : String(err),
+          err && err.stack ? err.stack : String(err),
+          { retry: injectRequiredParameters }
+        );
+      } finally {
+        if (injectBtn) {
+          injectBtn.disabled = false;
+          injectBtn.textContent = originalInjectText || '⚡ Aplicar 5 parámetros';
+        }
+      }
     }
-  }
 
   document.addEventListener('click', function (e) {
     var target = e.target;
@@ -4424,29 +4678,33 @@ ENTRADAS
   }
 
   function pairEditPreview() {
-    var results = computePairMatches();
-    var statusDiv = $('pair-edit-status');
-    if (!statusDiv) return;
-    if (results.length === 0) {
-      statusDiv.style.color = '#ef4444';
-      statusDiv.textContent = 'No se detectaron pares válidos. Use: valor_a_buscar TAB valor_a_reemplazar (uno por línea).';
-      return;
+      var results = computePairMatches();
+      var statusDiv = $('pair-edit-status');
+      var apply = $('pair-edit-apply');
+      if (!statusDiv) return;
+      var found = results.filter(function (r) { return !!r.row; }).length;
+            pairPreviewDone = true;
+            if ($('pair-edit-count')) $('pair-edit-count').textContent = results.length + ' fila(s) detectada(s) · ' + found + ' encontrada(s)';
+            if (apply) apply.disabled = results.length === 0 || found === 0;
+      if (results.length === 0) {
+        statusDiv.style.color = '#ef4444';
+        statusDiv.textContent = 'No se detectaron pares válidos. Use: valor_a_buscar TAB valor_a_reemplazar (uno por línea).';
+        return;
+      }
+      var missing = results.filter(function(r){ return !r.row; });
+      var html = '<div style="margin-top:8px;max-height:220px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:6px;padding:6px;background:#fff;">';
+      html += '<div style="font-weight:700;color:#0284c7;margin-bottom:4px;">' + found + ' de ' + results.length + ' encontrados</div>';
+      results.forEach(function(r, i) {
+        var color = r.row ? '#059669' : '#ef4444';
+        var txt = r.row
+          ? (r.oldValue || '(vacío)') + ' → <b>' + htmlEsc(r.replace) + '</b>'
+          : 'NO ENCONTRADO';
+        html += '<div style="font-size:11px;padding:2px 0;color:' + color + ';">' + (i+1) + '. ' + htmlEsc(r.search) + ' :: ' + txt + '</div>';
+      });
+      html += '</div>';
+      statusDiv.style.color = found ? '#0284c7' : '#f59e0b';
+      statusDiv.innerHTML = html;
     }
-    var found = results.filter(function(r){ return !!r.row; }).length;
-    var missing = results.filter(function(r){ return !r.row; });
-    var html = '<div style="margin-top:8px;max-height:220px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:6px;padding:6px;background:#fff;">';
-    html += '<div style="font-weight:700;color:#0284c7;margin-bottom:4px;">' + found + ' de ' + results.length + ' encontrados</div>';
-    results.forEach(function(r, i) {
-      var color = r.row ? '#059669' : '#ef4444';
-      var txt = r.row
-        ? (r.oldValue || '(vacío)') + ' → <b>' + htmlEsc(r.replace) + '</b>'
-        : 'NO ENCONTRADO';
-      html += '<div style="font-size:11px;padding:2px 0;color:' + color + ';">' + (i+1) + '. ' + htmlEsc(r.search) + ' :: ' + txt + '</div>';
-    });
-    html += '</div>';
-    statusDiv.style.color = found ? '#0284c7' : '#f59e0b';
-    statusDiv.innerHTML = html;
-  }
 
   async function pairEditApply() {
     var results = computePairMatches();
@@ -4477,16 +4735,27 @@ ENTRADAS
     });
 
     try {
-      if (calls.length > 0) await callMulti(api, calls);
-      statusDiv.style.color = '#10b981';
-      statusDiv.textContent = '✅ Se actualizaron ' + calls.length + ' unidad(es). Recargando...';
-      setMsg('✅ Edición masiva por lista completada: ' + calls.length + ' unidad(es).');
-      setTimeout(function(){ load(); }, 1200);
-    } catch (e) {
-      console.error('[PAIR-EDIT] Error:', e, e && e.stack ? e.stack : '');
-      statusDiv.style.color = '#ef4444';
-      statusDiv.textContent = '❌ Error al aplicar: ' + (e && e.message ? e.message : e);
-    }
+          var applyBtn = $('pair-edit-apply');
+          if (applyBtn) applyBtn.disabled = true;
+          if (calls.length > 0) await callMulti(api, calls);
+          if (applyBtn) applyBtn.disabled = false;
+          statusDiv.style.color = '#10b981';
+          statusDiv.textContent = '✅ Se actualizaron ' + calls.length + ' unidad(es). Recargando...';
+          setMsg('✅ Edición masiva por lista completada: ' + calls.length + ' unidad(es).');
+          setTimeout(function(){ load(); }, 1200);
+        } catch (e) {
+          console.error('[PAIR-EDIT] Error:', e, e && e.stack ? e.stack : '');
+          var applyBtn2 = $('pair-edit-apply');
+          if (applyBtn2 && found.length > 0) applyBtn2.disabled = false;
+          statusDiv.style.color = '#ef4444';
+          statusDiv.textContent = '❌ Error al aplicar: ' + (e && e.message ? e.message : e);
+          showValidError(
+            'No se pudieron aplicar los cambios por lista',
+            (e && e.message) ? e.message : String(e),
+            e && e.stack ? e.stack : String(e),
+            { retry: pairEditApply }
+          );
+        }
   }
 
   function applyBulkFilter(inputVal) {
@@ -4507,9 +4776,11 @@ ENTRADAS
   }
 
   function switchView(mod) {
-    activeModule = mod;
-    resetAllFilters();
-    if ($('sec-valid-date-filter')) $('sec-valid-date-filter').style.display = mod === 'valid' ? 'flex' : 'none';
+      activeModule = mod;
+      resetAllFilters();
+      if ($('cgps-kpi-toolbar')) $('cgps-kpi-toolbar').style.display = (mod === 'valid' || mod === 'certi') ? 'flex' : 'none';
+      if (mod === 'valid') populateValidGroupSelect();
+      if ($('sec-valid-date-filter')) $('sec-valid-date-filter').style.display = mod === 'valid' ? 'flex' : 'none';
     var kpiGridForModule = $('sec-kpi-container');
     if (kpiGridForModule) {
       kpiGridForModule.style.display = (mod === 'valid' || mod === 'certi') ? 'grid' : 'none';
@@ -5109,7 +5380,7 @@ ENTRADAS
           '</tr>';
       } else {
         var badgeClass = r.paramCount === 5 ? 'badge-full' : (r.paramCount === 0 ? 'badge-empty' : 'badge-partial');
-        var badgeLabel = r.paramCount + '/5 ' + (r.paramCount === 5 ? 'OK' : 'Incompleto');
+        var badgeLabel = r.paramCount + '/5 · ' + (r.paramCount === 5 ? 'OK' : 'Incompleto');
 
         html += '<tr>' +
           '<td style="text-align:center;"><input type="checkbox" data-id="' + htmlEsc(r.id) + '"' + (isSel ? ' checked' : '') + '></td>' +
@@ -5139,11 +5410,14 @@ ENTRADAS
           var emptyColspan = activeModule === 'certi' ? 7 : (activeModule === 'master' ? 6 : 17);
           $('cgps-listbody').innerHTML = html || '<tr><td colspan="' + emptyColspan + '" style="text-align:center; padding: 24px; color: #64748b;">Sin resultados coincidentes para la combinación de filtros aplicada</td></tr>';
         }
-    updateKPIs();
-    highlightKpiCards();
-  }
+    applyKpiTooltips();
+        updateMassButtons();
+        updateGroupActionButtons();
+        updateKPIs();
+        highlightKpiCards();
+      }
 
-  function cleanLegalName(str) {
+      function cleanLegalName(str) {
     if (!str) return '';
     return str.toUpperCase()
       .replace(/^(\d+[\.\,-]|\s*)*OBSERVACIONES\s*:\s*/i, '')
@@ -5532,10 +5806,11 @@ ENTRADAS
         });
 
         rebuildRows();
-        renderList();
-        populateGeneralParentGroupsDropdown();
-        populateUserGroupsDropdown();
-        populateFlashDatalists();
+                renderList();
+                populateGeneralParentGroupsDropdown();
+                populateUserGroupsDropdown();
+                populateFlashDatalists();
+                populateValidGroupSelect();
 
         setMsg(all.length + ' activos y ' + Object.keys(groupsById).length + ' grupos sincronizados correctamente.');
 
@@ -5642,23 +5917,12 @@ ENTRADAS
     );
   });
 
-  // Group search event listener
+  // Group search event listener (filtra el desplegable y habilita acciones)
     if ($('cgps-group-search')) $('cgps-group-search').addEventListener('input', function() {
-      var query = this.value.toLowerCase().trim();
-      var select = $('cgps-group-select');
-      if (!query) {
-        select.innerHTML = '<option value="">-- Seleccionar grupo --</option>';
-        return;
-      }
-      // Populate select dropdown with matching groups
-      var html = '';
-      Object.keys(groupsById).forEach(function(gid) {
-        var g = groupsById[gid];
-        if (g && g.name && (g.name.toLowerCase().indexOf(query) >= 0 || gid.toLowerCase().indexOf(query) >= 0)) {
-          html += '<option value="' + htmlEsc(g.id) + '">' + htmlEsc(g.name) + ' (' + htmlEsc(gid) + ')</option>';
-        }
-      });
-      select.innerHTML = '<option value="">-- Seleccionar grupo --</option>' + html || '<option value="">-- Sin coincidencias --</option>';
+      filterValidGroupSelect(this.value);
+    });
+    if ($('cgps-group-select')) $('cgps-group-select').addEventListener('change', function() {
+      updateGroupActionButtons();
     });
 
   if ($('audit-btn-create-client')) $('audit-btn-create-client').addEventListener('click', requestCreateNewClientGroup);
@@ -5812,7 +6076,52 @@ ENTRADAS
   
   if ($('cgps-btn-bulk-std')) $('cgps-btn-bulk-std').addEventListener('click', function() { applyBulkFilter($('cgps-bulk-input-std').value); });
   if ($('pair-edit-preview')) $('pair-edit-preview').addEventListener('click', pairEditPreview);
-  if ($('pair-edit-apply')) $('pair-edit-apply').addEventListener('click', pairEditApply);
+    if ($('pair-edit-apply')) $('pair-edit-apply').addEventListener('click', pairEditApply);
+    if ($('pair-edit-input')) $('pair-edit-input').addEventListener('input', resetPairPreview);
+      if ($('pair-edit-search-field')) $('pair-edit-search-field').addEventListener('change', resetPairPreview);
+      if ($('pair-edit-target-field')) $('pair-edit-target-field').addEventListener('change', resetPairPreview);
+    if ($('pair-edit-toggle')) {
+      var pairBody = $('pair-edit-body');
+      var pairToggle = $('pair-edit-toggle');
+      pairToggle.addEventListener('click', function() {
+        if (!pairBody) return;
+        var willHide = !pairBody.hidden;
+        pairBody.hidden = willHide;
+        pairToggle.setAttribute('aria-expanded', willHide ? 'false' : 'true');
+        pairToggle.textContent = willHide ? '▸ Expandir' : '▾ Colapsar';
+      });
+    }
+    if ($('cgps-kpi-toggle')) {
+      var kpiGrid = $('sec-kpi-container');
+      var kpiToggle = $('cgps-kpi-toggle');
+      kpiToggle.addEventListener('click', function() {
+        if (!kpiGrid) return;
+        var compact = kpiGrid.classList.toggle('is-compact');
+        kpiToggle.setAttribute('aria-pressed', compact ? 'true' : 'false');
+        kpiToggle.textContent = compact ? '▤ Expandir' : '⊟ Compactar';
+      });
+    }
+    if ($('cgps-error-close')) $('cgps-error-close').addEventListener('click', hideValidError);
+    if ($('cgps-error-copy')) $('cgps-error-copy').addEventListener('click', copyValidError);
+    if ($('cgps-error-expand')) {
+      $('cgps-error-expand').addEventListener('click', function() {
+        var detailEl = $('cgps-error-banner-detail');
+        var btn = $('cgps-error-expand');
+        if (!detailEl || !btn) return;
+        var show = detailEl.style.display === 'none';
+        detailEl.style.display = show ? 'block' : 'none';
+        btn.textContent = show ? 'Ocultar' : 'Detalle';
+        btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      });
+    }
+    if ($('cgps-error-retry')) {
+      $('cgps-error-retry').addEventListener('click', function() {
+        var retryFn = validRetryHandler;
+        hideValidError();
+        if (typeof retryFn === 'function') retryFn();
+        else if (typeof load === 'function') load();
+      });
+    }
 
   if ($('reports-search-input')) {
     $('reports-search-input').addEventListener('keyup', function() {
@@ -6191,7 +6500,11 @@ ENTRADAS
     });
   }
   if ($('cgps-filter-field')) $('cgps-filter-field').addEventListener('change', renderList);
-  if ($('cgps-mass-field-select')) $('cgps-mass-field-select').addEventListener('change', updateMassInputPlaceholder);
+  if ($('cgps-mass-field-select')) $('cgps-mass-field-select').addEventListener('change', function() {
+    updateMassInputPlaceholder();
+    updateMassButtons();
+  });
+  if ($('cgps-mass-value-input')) $('cgps-mass-value-input').addEventListener('input', updateMassButtons);
 
   if ($('cgps-listbody')) {
     $('cgps-listbody').addEventListener('change', function (e) {
