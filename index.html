@@ -1902,9 +1902,9 @@ var addInConstructor = function (geotabApi, state, callback) {
     }); 
   }
 
-  function resetAllFilters() {
-    selected = {};
-    activeBulkTokens = [];
+  function resetAllFilters(keepSelection) {
+      if (!keepSelection) selected = {};
+      activeBulkTokens = [];
     activeUnitFilter = 'all';
     activeParamFilter = 'all';
     activeFieldMissingFilter = 'all';
@@ -2318,8 +2318,8 @@ var addInConstructor = function (geotabApi, state, callback) {
 
     try {
       await callMulti(api, calls);
-      resetAllFilters();
-      setMsg("✅ Se guardaron los cambios en " + selectedIds.length + " unidad(es). Recargando datos...");
+            resetAllFilters(true);
+            setMsg("✅ Se guardaron los cambios en " + selectedIds.length + " unidad(es). Recargando datos...");
       setTimeout(function () {
         load();
       }, 1500);
@@ -4706,9 +4706,10 @@ ENTRADAS
         '<th style="width: 78px;">Placa</th>' +
         '<th style="width: 78px; text-align: center;">Instalado desde</th>' +
         '<th style="width: 125px;">VIN</th>' +
-        '<th style="width: 72px; text-align: center;">Parámetros (5)</th>' +
-        '<th style="width: 220px;">Grupos</th>' +
-        '<th style="width: 95px;">Estado/Prov.</th>' +
+                '<th style="width: 130px;">Serial</th>' +
+                '<th style="width: 72px; text-align: center;">Parámetros (5)</th>' +
+                '<th style="width: 220px;">Grupos</th>' +
+                '<th style="width: 95px;">Estado/Prov.</th>' +
         '<th style="width: 72px;">RUC</th>' +
         '<th style="width: 130px;">Razón Social</th>' +
         '<th style="width: 58px; text-align: center;">Anualidad</th>' +
@@ -5112,11 +5113,12 @@ ENTRADAS
 
         html += '<tr>' +
           '<td style="text-align:center;"><input type="checkbox" data-id="' + htmlEsc(r.id) + '"' + (isSel ? ' checked' : '') + '></td>' +
-          '<td><b style="color:#0f172a;">' + htmlEsc(r.nombreActivo) + '</b></td>' +
-          '<td>' + htmlEsc(r.placa) + '</td>' +
-          '<td style="text-align:center;">' + htmlEsc(r.desde) + '</td>' +
-          '<td style="font-family:monospace; font-size:11px;">' + htmlEsc(r.vin) + '</td>' +
-          '<td style="text-align:center;"><span class="badge-param ' + badgeClass + '" title="Posee ' + r.paramCount + ' de 5 parámetros">' + badgeLabel + '</span></td>' +
+                    '<td><b style="color:#0f172a;">' + htmlEsc(r.nombreActivo) + '</b></td>' +
+                    '<td>' + htmlEsc(r.placa) + '</td>' +
+                    '<td style="text-align:center;">' + htmlEsc(r.desde) + '</td>' +
+                    '<td style="font-family:monospace; font-size:11px;">' + htmlEsc(r.vin) + '</td>' +
+                    '<td style="font-family:monospace; font-size:11px;">' + htmlEsc(r.serialNumber || '-') + '</td>' +
+                    '<td style="text-align:center;"><span class="badge-param ' + badgeClass + '" title="Posee ' + r.paramCount + ' de 5 parámetros">' + badgeLabel + '</span></td>' +
           '<td class="cgps-cell-groups" style="min-width: 240px; max-width: 360px; width: 280px; white-space: normal; line-height: 1.4; word-break: break-word;">' + renderGroupBadges(r) +
 
           '</td>' +
@@ -5134,8 +5136,9 @@ ENTRADAS
     });
 
     if ($('cgps-listbody')) {
-      $('cgps-listbody').innerHTML = html || '<tr><td colspan="16" style="text-align:center; padding: 24px; color: #64748b;">Sin resultados coincidentes para la combinación de filtros aplicada</td></tr>';
-    }
+          var emptyColspan = activeModule === 'certi' ? 7 : (activeModule === 'master' ? 6 : 17);
+          $('cgps-listbody').innerHTML = html || '<tr><td colspan="' + emptyColspan + '" style="text-align:center; padding: 24px; color: #64748b;">Sin resultados coincidentes para la combinación de filtros aplicada</td></tr>';
+        }
     updateKPIs();
     highlightKpiCards();
   }
@@ -5330,14 +5333,14 @@ ENTRADAS
         return;
       }
 
-      var headers = ["NOMBRE DEL ACTIVO", "PLACA", "ACTIVADO DESDE", "VIN", "PARÁMETROS (5)", "GRUPOS", "ESTADO/PROV.", "RUC", "RAZÓN SOCIAL", "ANUALIDAD", "TIPO VEHÍCULO", "MARCA", "MODELO", "AÑO", "FECHA ACTIVACIÓN DEL SERVICIO"];
-      var data = rowsToExport.map(function(r) {
-        return [r.nombreActivo, r.placa, r.desde || '', r.vin, r.paramCount + '/5', r.grupos || '', r.estadoProvincia || '', r.ruc || '', r.razon || '', r.anualidad || '', r.tipoVehiculo || '', r.marca || '', r.modelo || '', r.anio || '', r.fechaActivacionServicio || ''];
-      });
+      var headers = ["NOMBRE DEL ACTIVO", "PLACA", "ACTIVADO DESDE", "VIN", "SERIAL", "PARÁMETROS (5)", "GRUPOS", "ESTADO/PROV.", "RUC", "RAZÓN SOCIAL", "ANUALIDAD", "TIPO VEHÍCULO", "MARCA", "MODELO", "AÑO", "FECHA ACTIVACIÓN DEL SERVICIO"];
+            var data = rowsToExport.map(function(r) {
+              return [r.nombreActivo, r.placa, r.desde || '', r.vin, r.serialNumber || '', r.paramCount + '/5', r.grupos || '', r.estadoProvincia || '', r.ruc || '', r.razon || '', r.anualidad || '', r.tipoVehiculo || '', r.marca || '', r.modelo || '', r.anio || '', r.fechaActivacionServicio || ''];
+            });
 
-      var wb = XLSX.utils.book_new();
-      var ws = XLSX.utils.aoa_to_sheet([headers].concat(data));
-      ws['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 16 }, { wch: 22 }, { wch: 14 }, { wch: 30 }, { wch: 14 }, { wch: 14 }, { wch: 25 }, { wch: 18 }, { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 8 }, { wch: 35 }];
+            var wb = XLSX.utils.book_new();
+            var ws = XLSX.utils.aoa_to_sheet([headers].concat(data));
+            ws['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 16 }, { wch: 22 }, { wch: 16 }, { wch: 14 }, { wch: 30 }, { wch: 14 }, { wch: 14 }, { wch: 25 }, { wch: 18 }, { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 8 }, { wch: 35 }];
       XLSX.utils.book_append_sheet(wb, ws, "Validacion GPS");
 
       var fileName = 'Validacion_GPS_' + new Date().toISOString().slice(0, 10) + '.xlsx';
